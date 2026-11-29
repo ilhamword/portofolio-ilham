@@ -700,6 +700,111 @@
         </div>
       </section>
 
+      <!-- 7.5. ENGINEERING DECISIONS, DATA VALIDATION & ACCESS GOVERNANCE -->
+      <section class="project-section">
+        <div class="project-section__header-group">
+          <span class="project-section__kicker" data-i18n="gov.kicker">Auditability &amp; Architecture</span>
+          <h2 class="project-section__title">
+            <i data-lucide="shield-alert"></i>
+            <span data-i18n="gov.title">Engineering Decisions, Data Validation &amp; Access Governance</span>
+          </h2>
+          <p class="project-section__lead" data-i18n="ekyc.gov.lead">
+            Architectural trade-offs, strict deterministic validation guardrails, and role-scoped access policies enforcing zero-hallucination compliance.
+          </p>
+        </div>
+
+        <div class="governance-grid">
+          <!-- Card 1: Validation Rules -->
+          <div class="governance-card">
+            <div class="governance-card__header">
+              <div class="governance-card__title-group">
+                <div class="governance-card__icon"><i data-lucide="check-square"></i></div>
+                <h3 class="governance-card__title" data-i18n="gov.card.validation_title">Data Validation &amp; Deduplication Rules</h3>
+              </div>
+              <span class="governance-card__badge" data-i18n="gov.card.validation_badge">Deterministic Checks</span>
+            </div>
+            <div class="governance-list">
+              <div class="governance-list__item">
+                <i data-lucide="check-circle-2"></i>
+                <span data-i18n-html="ekyc.gov.v1"><strong>Strict Pydantic V2 Schema:</strong> Enforces fixed 16-digit <code>nik</code> regex patterns, valid Indonesian date structures, and enumerated gender tokens before LLM outputs enter persistence.</span>
+              </div>
+              <div class="governance-list__item">
+                <i data-lucide="check-circle-2"></i>
+                <span data-i18n-html="ekyc.gov.v2"><strong>Dukcapil Cross-Validation &amp; Deduplication:</strong> Decomposes birth digits (checking <code>DD + 40</code> offset for females), verifies 6-digit Kemendagri region prefixes, and flags duplicate NIK submissions across session attempts.</span>
+              </div>
+              <div class="governance-list__item">
+                <i data-lucide="check-circle-2"></i>
+                <span data-i18n-html="ekyc.gov.v3"><strong>Biometric &amp; Forensic Thresholds:</strong> Enforces FaceNet 128-d L2 distance threshold + Error Level Analysis (ELA) splice threshold prior to webhook sign-off.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Engineering Decisions -->
+          <div class="governance-card">
+            <div class="governance-card__header">
+              <div class="governance-card__title-group">
+                <div class="governance-card__icon"><i data-lucide="scale"></i></div>
+                <h3 class="governance-card__title" data-i18n="gov.card.decision_title">Key Engineering Decisions</h3>
+              </div>
+              <span class="governance-card__badge" data-i18n="gov.card.decision_badge">Trade-Offs</span>
+            </div>
+            <div class="governance-list">
+              <div class="governance-list__item">
+                <i data-lucide="arrow-right-circle"></i>
+                <span data-i18n-html="ekyc.gov.d1"><strong>Async FastAPI + Webhooks vs Blocking REST:</strong> Heavy multimodal VLM + FaceNet inference runs asynchronously via job queues, avoiding client HTTP timeouts while guaranteeing webhook callback delivery.</span>
+              </div>
+              <div class="governance-list__item">
+                <i data-lucide="arrow-right-circle"></i>
+                <span data-i18n-html="ekyc.gov.d2"><strong>Deterministic Forensics + Vision LLM Hybrid:</strong> Instead of trusting LLM raw text blindly, mathematical NIK logic acts as a zero-hallucination guardrail against subtly altered ID numbers.</span>
+              </div>
+              <div class="governance-list__item">
+                <i data-lucide="arrow-right-circle"></i>
+                <span data-i18n-html="ekyc.gov.d3"><strong>Citation-Grounded RAG over Open Prompting:</strong> Copilot responses require chunk-level references to POJK No. 12/2017 &amp; 23/2019 chapters plus live SQL telemetry rather than generic LLM priors.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Access Governance Matrix -->
+          <div class="governance-card governance-card--full">
+            <div class="governance-card__header">
+              <div class="governance-card__title-group">
+                <div class="governance-card__icon"><i data-lucide="lock"></i></div>
+                <h3 class="governance-card__title" data-i18n="gov.card.access_title">Access Control &amp; Data Privacy Governance</h3>
+              </div>
+              <span class="governance-card__badge" data-i18n="gov.card.access_badge">RBAC &amp; Auditability</span>
+            </div>
+            <div class="governance-table-wrap">
+              <table class="governance-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="gov.tbl.role">Role / Actor</th>
+                    <th data-i18n="gov.tbl.scope">Authorized Data Scope</th>
+                    <th data-i18n="gov.tbl.privacy">Validation / Privacy Enforcement</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-i18n="ekyc.gov.r1_role">Applicant Session</td>
+                    <td data-i18n="ekyc.gov.r1_scope">Write-only capture session (KTP upload &amp; 3-stage webcam frames)</td>
+                    <td data-i18n="ekyc.gov.r1_priv">Zero access to internal forensic thresholds, cross-applicant records, or compliance ledger</td>
+                  </tr>
+                  <tr>
+                    <td data-i18n="ekyc.gov.r2_role">Compliance Officer</td>
+                    <td data-i18n="ekyc.gov.r2_scope">Read-only inspection of flagged audits, ELA maps, &amp; POJK RAG Copilot</td>
+                    <td data-i18n="ekyc.gov.r2_priv">Strict audit logging per review decision; RAG answers restricted to indexed POJK chunks &amp; read-only SQL views</td>
+                  </tr>
+                  <tr>
+                    <td data-i18n="ekyc.gov.r3_role">Core Banking Webhook</td>
+                    <td data-i18n="ekyc.gov.r3_scope">Signed verification payload + tamper-proof ReportLab PDF summary</td>
+                    <td data-i18n="ekyc.gov.r3_priv">Authenticated machine-to-machine dispatch storing immutable MySQL 3NF decision hashes</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- 8. COMPLETE TECH STACK -->
       <section class="project-section">
         <div class="project-section__header-group">

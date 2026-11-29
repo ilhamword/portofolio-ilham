@@ -1119,6 +1119,186 @@
 }
 
 /* ==========================================================================
+   10.5. DATA VALIDATION, ENGINEERING DECISIONS & ACCESS GOVERNANCE
+   ========================================================================== */
+.governance-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-lg);
+}
+
+.governance-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  transition: border-color var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.governance-card:hover {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.governance-card--full {
+  grid-column: 1 / -1;
+}
+
+.governance-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.governance-card__title-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.governance-card__icon {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-accent-light);
+  color: var(--color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.governance-card__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.governance-card__title {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  line-height: 1.25;
+}
+
+.governance-card__badge {
+  font-size: 0.68rem;
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-accent);
+  background-color: var(--color-accent-light);
+  padding: 2px 9px;
+  border-radius: var(--radius-full);
+}
+
+.governance-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.governance-list__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.55;
+}
+
+.governance-list__item svg {
+  width: 15px;
+  height: 15px;
+  color: var(--color-accent);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.governance-list__item strong {
+  color: var(--color-text);
+}
+
+.governance-list__item code {
+  font-family: monospace;
+  font-size: 0.78em;
+  background-color: var(--color-tag-bg);
+  color: var(--color-text);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+.governance-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: #FFFFFF;
+}
+
+.governance-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-xs);
+  text-align: left;
+}
+
+.governance-table th {
+  background-color: #F8F9F8;
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.governance-table td {
+  padding: 0.75rem 0.9rem;
+  color: var(--color-text-secondary);
+  border-bottom: 1px solid var(--color-border);
+  line-height: 1.45;
+  vertical-align: top;
+}
+
+.governance-table tr:last-child td {
+  border-bottom: none;
+}
+
+.governance-table td:first-child {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.governance-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  font-size: 0.68rem;
+  font-weight: var(--font-weight-semibold);
+  background-color: var(--color-accent-light);
+  color: var(--color-accent);
+  white-space: nowrap;
+}
+
+.governance-pill--warn {
+  background-color: #FEF3C7;
+  color: #B45309;
+}
+
+.governance-pill--strict {
+  background-color: #DBEAFE;
+  color: #1D4ED8;
+}
+
+/* ==========================================================================
    11. RESPONSIVE BREAKPOINTS
    ========================================================================== */
 @media (max-width: 1023px) {
@@ -1135,7 +1315,8 @@
     grid-template-columns: 1fr;
   }
 
-  .compare-grid {
+  .compare-grid,
+  .governance-grid {
     grid-template-columns: 1fr;
   }
 

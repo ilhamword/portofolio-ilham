@@ -465,7 +465,6 @@
           </div>
         </div>
       </section>
-      </section>
 
       <!-- 5. BEFORE VS AFTER COMPARISON -->
       <section class="project-section">
@@ -598,6 +597,111 @@
             <p class="result-metric-card__desc" data-i18n="inti.res.r4_desc">
               Enabled immediate operational report generation directly from database records, replacing manual compilation.
             </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7.5. ENGINEERING DECISIONS, DATA VALIDATION & ACCESS GOVERNANCE -->
+      <section class="project-section">
+        <div class="project-section__header-group">
+          <span class="project-section__kicker" data-i18n="gov.kicker">Auditability &amp; Architecture</span>
+          <h2 class="project-section__title">
+            <i data-lucide="shield-alert"></i>
+            <span data-i18n="gov.title">Engineering Decisions, Data Validation &amp; Access Governance</span>
+          </h2>
+          <p class="project-section__lead" data-i18n="inti.gov.lead">
+            Pre-ingestion schema checks, duplicate entity protection, and a strict Role-Based Access Control (RBAC) Permission Matrix across 11 operational modules.
+          </p>
+        </div>
+
+        <div class="governance-grid">
+          <!-- Card 1: Validation & Deduplication -->
+          <div class="governance-card">
+            <div class="governance-card__header">
+              <div class="governance-card__title-group">
+                <div class="governance-card__icon"><i data-lucide="check-square"></i></div>
+                <h3 class="governance-card__title" data-i18n="gov.card.validation_title">Data Validation &amp; Deduplication Rules</h3>
+              </div>
+              <span class="governance-card__badge" data-i18n="gov.card.validation_badge">Pre-Commit Guard</span>
+            </div>
+            <div class="governance-list">
+              <div class="governance-list__item">
+                <i data-lucide="check-circle-2"></i>
+                <span data-i18n-html="inti.gov.v1"><strong>Pre-Insert Type &amp; Null Gate:</strong> Validates Excel headers, date/numeric cell types, and foreign-key target room IDs before opening SQL commits.</span>
+              </div>
+              <div class="governance-list__item">
+                <i data-lucide="check-circle-2"></i>
+                <span data-i18n-html="inti.gov.v2"><strong>Entity Deduplication:</strong> Enforces unique room/location codes against master catalogs so repeated Excel imports update idempotently instead of duplicating facility rows.</span>
+              </div>
+              <div class="governance-list__item">
+                <i data-lucide="check-circle-2"></i>
+                <span data-i18n-html="inti.gov.v3"><strong>QR Physical Check Verification:</strong> Field checklist submissions bind valid room QR tokens with server-side timestamps to prevent falsified remote logs.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Engineering Decisions -->
+          <div class="governance-card">
+            <div class="governance-card__header">
+              <div class="governance-card__title-group">
+                <div class="governance-card__icon"><i data-lucide="scale"></i></div>
+                <h3 class="governance-card__title" data-i18n="gov.card.decision_title">Key Engineering Decisions</h3>
+              </div>
+              <span class="governance-card__badge" data-i18n="gov.card.decision_badge">Trade-Offs</span>
+            </div>
+            <div class="governance-list">
+              <div class="governance-list__item">
+                <i data-lucide="arrow-right-circle"></i>
+                <span data-i18n-html="inti.gov.d1"><strong>Dynamic Column Mapping vs Fixed Template Order:</strong> Header-matching import logic handles reordered spreadsheet columns across divisions while rejecting mismatched mandatory schemas.</span>
+              </div>
+              <div class="governance-list__item">
+                <i data-lucide="arrow-right-circle"></i>
+                <span data-i18n-html="inti.gov.d2"><strong>3NF Relational Decomposition:</strong> Split flat maintenance sheets into normalized Location, Template, Activity, and Audit Log tables, eliminating copy-paste anomalies.</span>
+              </div>
+              <div class="governance-list__item">
+                <i data-lucide="arrow-right-circle"></i>
+                <span data-i18n-html="inti.gov.d3"><strong>Auditable Permission Matrix Table:</strong> Stored granular CRUD permissions per role in database tables rather than hardcoded route checks for maintainable access governance.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: RBAC Permission Matrix -->
+          <div class="governance-card governance-card--full">
+            <div class="governance-card__header">
+              <div class="governance-card__title-group">
+                <div class="governance-card__icon"><i data-lucide="lock"></i></div>
+                <h3 class="governance-card__title" data-i18n="gov.card.access_title">Role-Based Access Control (RBAC) Matrix</h3>
+              </div>
+              <span class="governance-card__badge" data-i18n="gov.card.access_badge">Permission Governance</span>
+            </div>
+            <div class="governance-table-wrap">
+              <table class="governance-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="gov.tbl.role">System Role</th>
+                    <th data-i18n="gov.tbl.scope">Authorized Modules</th>
+                    <th data-i18n="gov.tbl.privacy">Access Restriction &amp; Audit Control</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-i18n="inti.gov.r1_role">Petugas Lapangan (Staff)</td>
+                    <td data-i18n="inti.gov.r1_scope">Mobile QR scan, assigned room checklist &amp; field issue photo logging</td>
+                    <td data-i18n="inti.gov.r1_priv">Restricted from editing master locations, importing Excel batches, or altering user roles</td>
+                  </tr>
+                  <tr>
+                    <td data-i18n="inti.gov.r2_role">Supervisor Operasional</td>
+                    <td data-i18n="inti.gov.r2_scope">Activity monitoring, template task mapping, batch Excel import &amp; <code>.xlsx</code> report export</td>
+                    <td data-i18n="inti.gov.r2_priv">Can validate and upload operational schedules while system security/permission settings remain locked</td>
+                  </tr>
+                  <tr>
+                    <td data-i18n="inti.gov.r3_role">Administrator Sistem</td>
+                    <td data-i18n="inti.gov.r3_scope">Full Permission Matrix, Role Settings, User Activation &amp; Master Room QR generation</td>
+                    <td data-i18n="inti.gov.r3_priv">Enforces <code>password_hash</code> security, account status toggles, and full module-level RBAC assignment</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </section>

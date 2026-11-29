@@ -1,8 +1,100 @@
 /* ===== Projects Section ===== */
 
+/* --- Category Filter Bar --- */
+.projects__filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+
+.filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.45rem 0.95rem;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.filter-btn svg {
+  width: 14px;
+  height: 14px;
+  color: var(--color-text-secondary);
+  transition: color var(--transition-fast);
+}
+
+.filter-btn:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.filter-btn:hover svg {
+  color: var(--color-accent);
+}
+
+.filter-btn--active {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-sm);
+}
+
+.filter-btn--active:hover {
+  color: #FFFFFF;
+}
+
+.filter-btn--active svg,
+.filter-btn--active:hover svg {
+  color: #FFFFFF;
+}
+
+.filter-btn__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--radius-full);
+  font-size: 0.68rem;
+  background-color: rgba(0, 0, 0, 0.06);
+  color: inherit;
+}
+
+.filter-btn--active .filter-btn__count {
+  background-color: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+}
+
 .projects__grid {
   display: grid;
   gap: var(--space-xl);
+}
+
+.project-card--hidden {
+  display: none !important;
+}
+
+.projects__secondary--hidden {
+  display: none !important;
+}
+
+@media (min-width: 1024px) {
+  .projects__secondary--cols-1 {
+    grid-template-columns: minmax(0, 560px);
+  }
+
+  .projects__secondary--cols-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 /* --- Project Card (shared) --- */

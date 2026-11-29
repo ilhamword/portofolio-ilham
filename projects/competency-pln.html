@@ -522,6 +522,111 @@
         </div>
       </section>
 
+      <!-- 6.5. ENGINEERING DECISIONS, DATA VALIDATION & ACCESS GOVERNANCE -->
+      <section class="project-section">
+        <div class="project-section__header-group">
+          <span class="project-section__kicker" data-i18n="gov.kicker">Auditability &amp; Architecture</span>
+          <h2 class="project-section__title">
+            <i data-lucide="shield-alert"></i>
+            <span data-i18n="gov.title">Engineering Decisions, Data Validation &amp; Access Governance</span>
+          </h2>
+          <p class="project-section__lead" data-i18n="pln.gov.lead">
+            How multi-unit corporate spreadsheets and unstructured job descriptions were deduplicated, validated, and structured for auditable HR decision-making.
+          </p>
+        </div>
+
+        <div class="governance-grid">
+          <!-- Card 1: Validation & Deduplication -->
+          <div class="governance-card">
+            <div class="governance-card__header">
+              <div class="governance-card__title-group">
+                <div class="governance-card__icon"><i data-lucide="check-square"></i></div>
+                <h3 class="governance-card__title" data-i18n="gov.card.validation_title">Data Validation &amp; Deduplication Rules</h3>
+              </div>
+              <span class="governance-card__badge" data-i18n="gov.card.validation_badge">Quality Control</span>
+            </div>
+            <div class="governance-list">
+              <div class="governance-list__item">
+                <i data-lucide="check-circle-2"></i>
+                <span data-i18n-html="pln.gov.v1"><strong>Composite-Key Deduplication:</strong> Resolves duplicate <code>Job Code + Employee Level + Competency ID</code> combinations across 100K+ source rows merged from heterogeneous unit files.</span>
+              </div>
+              <div class="governance-list__item">
+                <i data-lucide="check-circle-2"></i>
+                <span data-i18n-html="pln.gov.v2"><strong>Text &amp; Taxonomy Normalization:</strong> Cleans corrupted control characters, inconsistent casing, and merged-cell null gaps from legacy Word/Excel job specifications into a canonical taxonomy.</span>
+              </div>
+              <div class="governance-list__item">
+                <i data-lucide="check-circle-2"></i>
+                <span data-i18n-html="pln.gov.v3"><strong>Delta Range Verification:</strong> Validates proficiency scales and contribution weights (<code>C_T</code>, <code>C_F</code>, <code>C_R</code>) so every calculated match percentage sums deterministically.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Engineering Decisions -->
+          <div class="governance-card">
+            <div class="governance-card__header">
+              <div class="governance-card__title-group">
+                <div class="governance-card__icon"><i data-lucide="scale"></i></div>
+                <h3 class="governance-card__title" data-i18n="gov.card.decision_title">Key Engineering Decisions</h3>
+              </div>
+              <span class="governance-card__badge" data-i18n="gov.card.decision_badge">Trade-Offs</span>
+            </div>
+            <div class="governance-list">
+              <div class="governance-list__item">
+                <i data-lucide="arrow-right-circle"></i>
+                <span data-i18n-html="pln.gov.d1"><strong>Vectorized Pandas vs Nested Excel Lookups:</strong> Moved 7–8M cross-role evaluations out of fragile <code>VLOOKUP/XLOOKUP</code> spreadsheet chains into Python matrix operations, cutting crashes while preserving batch scalability.</span>
+              </div>
+              <div class="governance-list__item">
+                <i data-lucide="arrow-right-circle"></i>
+                <span data-i18n-html="pln.gov.d2"><strong>Dual-Sink Export (MySQL + Auditable Excel):</strong> Persists 195K+ relational rows to indexed MySQL (&lt;0.01s queries) while exporting formula-traceable workbooks (<code>Hasil_Generalist</code>) so HR auditors can inspect row-by-row math.</span>
+              </div>
+              <div class="governance-list__item">
+                <i data-lucide="arrow-right-circle"></i>
+                <span data-i18n-html="pln.gov.d3"><strong>Dynamic Hierarchy Mapping Modal:</strong> Decoupled valid grade-to-grade transition rules into a configurable hierarchy matrix rather than hardcoding organizational charts in scripts.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Access Governance -->
+          <div class="governance-card governance-card--full">
+            <div class="governance-card__header">
+              <div class="governance-card__title-group">
+                <div class="governance-card__icon"><i data-lucide="lock"></i></div>
+                <h3 class="governance-card__title" data-i18n="gov.card.access_title">Access Control &amp; Corporate Data Scope</h3>
+              </div>
+              <span class="governance-card__badge" data-i18n="gov.card.access_badge">Enterprise Boundary</span>
+            </div>
+            <div class="governance-table-wrap">
+              <table class="governance-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="gov.tbl.role">Role / Layer</th>
+                    <th data-i18n="gov.tbl.scope">Authorized Data Scope</th>
+                    <th data-i18n="gov.tbl.privacy">Governance &amp; Separation Guardrail</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-i18n="pln.gov.r1_role">HST Analytics Pipeline</td>
+                    <td data-i18n="pln.gov.r1_scope">De-identified competency catalogs, job codes &amp; proficiency matrices</td>
+                    <td data-i18n="pln.gov.r1_priv">Operates strictly on standardized corporate taxonomy &amp; ID codes without exposing personal HR payroll fields</td>
+                  </tr>
+                  <tr>
+                    <td data-i18n="pln.gov.r2_role">Database Export Profile</td>
+                    <td data-i18n="pln.gov.r2_scope">Configurable host/schema connection settings for controlled MySQL writes</td>
+                    <td data-i18n="pln.gov.r2_priv">Separates runtime DB credentials from analytical dashboards and uses transactional table inserts</td>
+                  </tr>
+                  <tr>
+                    <td data-i18n="pln.gov.r3_role">HR Decision Consumers</td>
+                    <td data-i18n="pln.gov.r3_scope">Division-filtered gap summaries, charts &amp; structured <code>.xlsx</code> reports</td>
+                    <td data-i18n="pln.gov.r3_priv">Read-only analytical deliverables preventing accidental mutation of benchmark master records</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- 7. TECH STACK -->
       <section class="project-section">
         <div class="project-section__header-group">

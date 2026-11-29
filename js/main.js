@@ -29,6 +29,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 7. Initialize hero console showcase tabs
   initHeroConsoleTabs();
+
+  // 8. Initialize homepage project category filters
+  initProjectFilters();
 });
 
 // ===== Hero Console Interactive Showcase =====
@@ -91,4 +94,47 @@ function initHeroConsoleTabs() {
       switchTab(projectKeys[currentIndex]);
     }
   }, 7000);
+}
+
+// ===== Homepage Project Category Filtering =====
+function initProjectFilters() {
+  const filterBar = document.getElementById('projectFilters');
+  const projectsGrid = document.querySelector('#projects .projects__grid');
+  if (!filterBar || !projectsGrid) return;
+
+  const buttons = filterBar.querySelectorAll('.filter-btn');
+  const cards = projectsGrid.querySelectorAll('.project-card[data-categories]');
+  const secondaryWrap = projectsGrid.querySelector('.projects__secondary');
+
+  function applyFilter(filterKey) {
+    buttons.forEach((btn) => {
+      const isMatch = btn.getAttribute('data-filter') === filterKey;
+      btn.classList.toggle('filter-btn--active', isMatch);
+      btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+    });
+
+    cards.forEach((card) => {
+      const categories = (card.getAttribute('data-categories') || '').split(/\s+/);
+      const visible = filterKey === 'all' || categories.includes(filterKey);
+      card.classList.toggle('project-card--hidden', !visible);
+      if (visible) {
+        card.classList.add('reveal--visible');
+      }
+    });
+
+    if (secondaryWrap) {
+      const secondaryCards = secondaryWrap.querySelectorAll('.project-card:not(.project-card--hidden)');
+      const count = secondaryCards.length;
+      secondaryWrap.classList.toggle('projects__secondary--hidden', count === 0);
+      secondaryWrap.classList.toggle('projects__secondary--cols-1', count === 1);
+      secondaryWrap.classList.toggle('projects__secondary--cols-2', count === 2);
+    }
+  }
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filterKey = btn.getAttribute('data-filter') || 'all';
+      applyFilter(filterKey);
+    });
+  });
 }

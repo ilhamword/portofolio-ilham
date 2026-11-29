@@ -621,6 +621,111 @@
         </div>
       </section>
 
+      <!-- 6.5. ENGINEERING DECISIONS, DATA VALIDATION & ACCESS GOVERNANCE -->
+      <section class="project-section">
+        <div class="project-section__header-group">
+          <span class="project-section__kicker" data-i18n="gov.kicker">Auditability &amp; Architecture</span>
+          <h2 class="project-section__title">
+            <i data-lucide="shield-alert"></i>
+            <span data-i18n="gov.title">Engineering Decisions, Data Validation &amp; Access Governance</span>
+          </h2>
+          <p class="project-section__lead" data-i18n="itb.gov.lead">
+            Institutional single-source-of-truth (SSOT) validation, concurrency protection across 47 MySQL tables, and strict healthcare privacy boundaries.
+          </p>
+        </div>
+
+        <div class="governance-grid">
+          <!-- Card 1: Validation & Unification -->
+          <div class="governance-card">
+            <div class="governance-card__header">
+              <div class="governance-card__title-group">
+                <div class="governance-card__icon"><i data-lucide="check-square"></i></div>
+                <h3 class="governance-card__title" data-i18n="gov.card.validation_title">Data Validation &amp; Unification Rules</h3>
+              </div>
+              <span class="governance-card__badge" data-i18n="gov.card.validation_badge">SSOT Integrity</span>
+            </div>
+            <div class="governance-list">
+              <div class="governance-list__item">
+                <i data-lucide="check-circle-2"></i>
+                <span data-i18n-html="itb.gov.v1"><strong>Multi-Source Identity Reconciliation:</strong> Reconciles institutional ITB SSO profiles, 16-digit NIK family dependents, and external BPJS PCare eligibility responses into a unified 73K+ patient master.</span>
+              </div>
+              <div class="governance-list__item">
+                <i data-lucide="check-circle-2"></i>
+                <span data-i18n-html="itb.gov.v2"><strong>Atomic Concurrency &amp; Anti-Double Booking:</strong> Executes database transaction locks on doctor shift quotas so parallel peak-hour requests never exceed available clinic capacity.</span>
+              </div>
+              <div class="governance-list__item">
+                <i data-lucide="check-circle-2"></i>
+                <span data-i18n-html="itb.gov.v3"><strong>Automated Clinical Scoring &amp; Barcode Verification:</strong> Deterministic SRQ-20 risk scoring rules plus signed QR codes verify authentic MCU/SKS certificates.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Engineering Decisions -->
+          <div class="governance-card">
+            <div class="governance-card__header">
+              <div class="governance-card__title-group">
+                <div class="governance-card__icon"><i data-lucide="scale"></i></div>
+                <h3 class="governance-card__title" data-i18n="gov.card.decision_title">Key Engineering Decisions</h3>
+              </div>
+              <span class="governance-card__badge" data-i18n="gov.card.decision_badge">Trade-Offs</span>
+            </div>
+            <div class="governance-list">
+              <div class="governance-list__item">
+                <i data-lucide="arrow-right-circle"></i>
+                <span data-i18n-html="itb.gov.d1"><strong>HMAC-Signed REST Bridging with Local Caching:</strong> Validates external BPJS PCare membership via HMAC-SHA256 headers at registration checkpoints without blocking every UI interaction on external API latency.</span>
+              </div>
+              <div class="governance-list__item">
+                <i data-lucide="arrow-right-circle"></i>
+                <span data-i18n-html="itb.gov.d2"><strong>Dual SSO + Email OTP Fallback:</strong> Supports both Microsoft Azure AD OAuth 2.0 and ITB SSO with OTP recovery so diverse campus stakeholders (students, lecturers, staff dependents) maintain verified access.</span>
+              </div>
+              <div class="governance-list__item">
+                <i data-lucide="arrow-right-circle"></i>
+                <span data-i18n-html="itb.gov.d3"><strong>Partitioned 47-Table Schema:</strong> Separates operational booking logs (58K+ rows) from master patient identities and SRQ-20 clinical notices to preserve referential integrity and fast analytics.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Healthcare Access Governance Matrix -->
+          <div class="governance-card governance-card--full">
+            <div class="governance-card__header">
+              <div class="governance-card__title-group">
+                <div class="governance-card__icon"><i data-lucide="lock"></i></div>
+                <h3 class="governance-card__title" data-i18n="gov.card.access_title">Access Governance &amp; Patient Privacy Matrix</h3>
+              </div>
+              <span class="governance-card__badge" data-i18n="gov.card.access_badge">SSO &amp; Clinical RBAC</span>
+            </div>
+            <div class="governance-table-wrap">
+              <table class="governance-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="gov.tbl.role">Institutional Role</th>
+                    <th data-i18n="gov.tbl.scope">Authorized Data Scope</th>
+                    <th data-i18n="gov.tbl.privacy">Access Restriction &amp; Data Sovereignty</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-i18n="itb.gov.r1_role">Civitas ITB / Pasien</td>
+                    <td data-i18n="itb.gov.r1_scope">Own profile, registered family dependents, personal queue tickets &amp; medical PDFs</td>
+                    <td data-i18n="itb.gov.r1_priv">Authenticated via Azure AD / ITB SSO + Email OTP; strict ownership check prevents viewing other patients' records</td>
+                  </tr>
+                  <tr>
+                    <td data-i18n="itb.gov.r2_role">Dokter &amp; Tenaga Medis</td>
+                    <td data-i18n="itb.gov.r2_scope">Assigned polyclinic queue, SRQ-20 screening risk indicators &amp; medical notices</td>
+                    <td data-i18n="itb.gov.r2_priv">Scoped to scheduled shift patients only; prohibited from altering system quota policies or cross-unit admin configs</td>
+                  </tr>
+                  <tr>
+                    <td data-i18n="itb.gov.r3_role">Admin Poli / UPT Kesehatan</td>
+                    <td data-i18n="itb.gov.r3_scope">Shift quota orchestration, BPJS sync audit logs &amp; MCU/SKS institutional reporting</td>
+                    <td data-i18n="itb.gov.r3_priv">Audited administrative trace across reservations without raw SSO password exposure</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- 7. MLE & SOFTWARE ENGINEERING TAKEAWAY -->
       <section class="project-section" style="background: var(--color-surface); padding: var(--space-xl); border: 1px solid var(--color-border); border-radius: var(--radius-lg); margin-top: var(--space-2xl);">
         <div style="display: flex; gap: var(--space-md); align-items: flex-start;">

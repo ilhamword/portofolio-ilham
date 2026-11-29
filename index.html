@@ -278,7 +278,7 @@
                   <span class="console-pane__org-badge">Banking Grade AI</span>
                 </div>
                 <p class="console-pane__desc" data-i18n="hero.ekyc_desc">
-                  Enterprise identity verification engine combining Google Gemini Multimodal Vision, Dukcapil mathematical NIK decomposition, 3-stage active liveness proofs, and real-time webhook push.
+                  Enterprise identity verification &amp; compliance RAG platform combining Google Gemini Multimodal Vision, Dukcapil mathematical NIK validation, 3-stage active liveness, and a POJK citation-grounded AI Copilot.
                 </p>
                 <div class="console-pane__stats">
                   <div class="console-stat">
@@ -294,8 +294,8 @@
                   <div class="console-pane__skills">
                     <span>FastAPI</span>
                     <span>Gemini Vision</span>
+                    <span>Semantic RAG</span>
                     <span>Dukcapil Forensics</span>
-                    <span>FaceNet Biometrics</span>
                   </div>
                   <a href="/projects/ekyc-fraud-detection.html" class="console-pane__link">
                     <span data-i18n="hero.view_project">Explore Project</span>
@@ -333,12 +333,35 @@
         <span class="section__label" data-i18n="projects.section_label">Projects</span>
         <h2 class="section__title" data-i18n="projects.section_title">Selected Projects</h2>
         <p class="section__subtitle" data-i18n="projects.section_subtitle">Real-world data projects from internships and academic work.</p>
+
+        <div class="projects__filter" id="projectFilters" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn filter-btn--active" data-filter="all" aria-pressed="true">
+            <i data-lucide="layout-grid"></i>
+            <span data-i18n="projects.filter.all">All Projects</span>
+            <span class="filter-btn__count">5</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false">
+            <i data-lucide="sparkles"></i>
+            <span data-i18n="projects.filter.ai">Applied AI &amp; RAG</span>
+            <span class="filter-btn__count">2</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="data" aria-pressed="false">
+            <i data-lucide="database"></i>
+            <span data-i18n="projects.filter.data">Data Pipelines &amp; Validation</span>
+            <span class="filter-btn__count">3</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="enterprise" aria-pressed="false">
+            <i data-lucide="shield-check"></i>
+            <span data-i18n="projects.filter.enterprise">Enterprise &amp; Access Governance</span>
+            <span class="filter-btn__count">3</span>
+          </button>
+        </div>
       </div>
 
       <div class="projects__grid">
 
         <!-- Featured: BBCA Stock Forecasting (IEEE TSSA 2026 Paper) -->
-        <article class="project-card project-card--featured reveal">
+        <article class="project-card project-card--featured reveal" data-categories="ai">
           <div class="project-card__content">
             <span class="project-card__label">
               <i data-lucide="award" style="width:12px;height:12px;"></i>
@@ -402,7 +425,7 @@
         </article>
 
         <!-- Featured: e-KYC KTP Extraction & Anti-Fraud Verification Platform -->
-        <article class="project-card project-card--featured reveal">
+        <article class="project-card project-card--featured reveal" data-categories="ai data enterprise">
           <div class="project-card__content">
             <span class="project-card__label">
               <i data-lucide="shield-check" style="width:12px;height:12px;"></i>
@@ -410,7 +433,7 @@
             </span>
             <h3 class="project-card__title" data-i18n="projects.ekyc.title">e-KYC KTP Extraction & Forensic Anti-Fraud Platform</h3>
             <p class="project-card__description" data-i18n="projects.ekyc.desc">
-              An asynchronous banking-grade identity verification engine powered by Google Gemini Multimodal Vision API, 4-tier anti-fraud forensic logic (Dukcapil NIK-DoB mathematical validation with female +40 offset, Kemendagri region lookup, FaceNet 128-d biometrics, and ELA image tampering detection), and automated webhook push.
+              An asynchronous banking-grade identity verification &amp; compliance RAG platform powered by Google Gemini Multimodal Vision API, 4-tier anti-fraud forensic validation (Dukcapil NIK-DoB math with female +40 offset, Kemendagri region lookup, FaceNet 128-d biometrics, ELA tampering detection), and a Semantic RAG Copilot grounded in POJK regulation citations.
             </p>
             <div class="project-card__highlights">
               <div class="project-card__highlight">
@@ -422,23 +445,23 @@
                 <span data-i18n="projects.ekyc.h2">Dukcapil mathematical NIK decomposition & female +40 offset check</span>
               </div>
               <div class="project-card__highlight">
-                <i data-lucide="video" style="width:14px;height:14px;"></i>
-                <span data-i18n="projects.ekyc.h3">3-stage active liveness detection (Neutral, Blink, Mouth)</span>
+                <i data-lucide="bot" style="width:14px;height:14px;"></i>
+                <span data-i18n="projects.ekyc.h3">Semantic RAG Compliance Copilot with verifiable POJK chapter citations</span>
               </div>
               <div class="project-card__highlight">
                 <i data-lucide="webhook" style="width:14px;height:14px;"></i>
-                <span data-i18n="projects.ekyc.h4">FastAPI async engine with real-time webhook & PDF signing</span>
+                <span data-i18n="projects.ekyc.h4">FastAPI async engine, 3-stage liveness, RBAC audit &amp; webhooks</span>
               </div>
             </div>
             <div class="project-card__tags">
+              <span class="tag tag--accent">Semantic RAG (POJK Citations)</span>
               <span class="tag tag--accent">FastAPI</span>
               <span class="tag">Gemini Vision</span>
-              <span class="tag">Pydantic</span>
-              <span class="tag">OpenCV</span>
-              <span class="tag">FaceNet</span>
+              <span class="tag">Pydantic Schema</span>
               <span class="tag">Dukcapil Forensics</span>
-              <span class="tag">MySQL</span>
-              <span class="tag">Webhooks</span>
+              <span class="tag">FaceNet &amp; ELA</span>
+              <span class="tag">MySQL 3NF</span>
+              <span class="tag">Access Governance</span>
             </div>
             <div class="project-card__footer">
               <a href="/projects/ekyc-fraud-detection.html" class="project-card__link">
@@ -469,7 +492,7 @@
         <div class="projects__secondary">
 
           <!-- Competency Match – PLN -->
-          <article class="project-card reveal">
+          <article class="project-card reveal" data-categories="data">
             <div class="project-card__preview-frame">
               <div class="card-mini-window" style="border: none; box-shadow: none; border-radius: 0;">
                 <div class="card-mini-window__bar">
@@ -499,10 +522,10 @@
             </p>
             <div class="project-card__tags">
               <span class="tag tag--accent">Python</span>
-              <span class="tag">Excel</span>
-              <span class="tag">Data Cleaning</span>
-              <span class="tag">Data Transformation</span>
-              <span class="tag">Large Data Processing</span>
+              <span class="tag">Deduplication</span>
+              <span class="tag">Validation Rules</span>
+              <span class="tag">MySQL Export</span>
+              <span class="tag">100K+ Rows ETL</span>
             </div>
             <div class="project-card__footer">
               <a href="/projects/competency-pln.html" class="project-card__link">
@@ -513,7 +536,7 @@
           </article>
 
           <!-- UMPROP – PT INTI -->
-          <article class="project-card reveal">
+          <article class="project-card reveal" data-categories="data enterprise">
             <div class="project-card__preview-frame">
               <div class="card-mini-window" style="border: none; box-shadow: none; border-radius: 0;">
                 <div class="card-mini-window__bar">
@@ -542,11 +565,11 @@
               Contributed to the redevelopment of an internal system at PT INTI (Persero), focusing on data workflows, database design, Excel data import, automated data mapping, and backend processing logic.
             </p>
             <div class="project-card__tags">
-              <span class="tag tag--accent">Python</span>
-              <span class="tag">SQL</span>
-              <span class="tag">Excel Import</span>
-              <span class="tag">Data Processing</span>
-              <span class="tag">Backend</span>
+              <span class="tag tag--accent">Python &amp; SQL</span>
+              <span class="tag">Excel Ingestion</span>
+              <span class="tag">Schema Validation</span>
+              <span class="tag">RBAC Matrix</span>
+              <span class="tag">Audit Trail</span>
             </div>
             <div class="project-card__footer">
               <a href="/projects/umprop-inti.html" class="project-card__link">
@@ -557,7 +580,7 @@
           </article>
 
           <!-- ITB Healthcare Reservation & Quota Engine -->
-          <article class="project-card reveal">
+          <article class="project-card reveal" data-categories="enterprise">
             <div class="project-card__preview-frame">
               <div class="card-mini-window" style="border: none; box-shadow: none; border-radius: 0;">
                 <div class="card-mini-window__bar">
@@ -588,9 +611,9 @@
             <div class="project-card__tags">
               <span class="tag tag--accent">Laravel</span>
               <span class="tag">MySQL (47 Tables)</span>
-              <span class="tag">BPJS PCare API</span>
-              <span class="tag">Quota Matcher</span>
-              <span class="tag">Azure AD SSO</span>
+              <span class="tag">SSOT API Bridging</span>
+              <span class="tag">Concurrency Lock</span>
+              <span class="tag">Azure AD RBAC</span>
             </div>
             <div class="project-card__footer">
               <a href="/projects/itb-healthcare.html" class="project-card__link">
@@ -1031,11 +1054,11 @@
             <span class="tag">SQL</span>
             <span class="tag">Pandas</span>
             <span class="tag">NumPy</span>
-            <span class="tag">Data Wrangling</span>
-            <span class="tag">Data Cleaning</span>
+            <span class="tag">Deduplication &amp; Cleansing</span>
+            <span class="tag">Data Validation Rules</span>
             <span class="tag">Large Data Processing (100K+ / 7–8M)</span>
-            <span class="tag">Exploratory Data Analysis (EDA)</span>
-            <span class="tag">Data Quality & Integrity Audit</span>
+            <span class="tag">RBAC &amp; Data Governance</span>
+            <span class="tag">Data Quality &amp; Integrity Audit</span>
           </div>
         </div>
 
@@ -1082,13 +1105,14 @@
           </div>
           <h3 class="skill-category__title" data-i18n="skills.cat.ml">AI, Machine Learning & NLP</h3>
           <div class="skill-category__items">
+            <span class="tag tag--accent">Semantic RAG &amp; Citations</span>
             <span class="tag tag--accent">LSTM (Time-Series)</span>
+            <span class="tag">Multimodal LLM (Gemini)</span>
+            <span class="tag">Strict JSON Schema (Pydantic)</span>
             <span class="tag">Logistic Regression</span>
             <span class="tag">TF-IDF Vectorizer</span>
             <span class="tag">Sentiment Analysis (NLP)</span>
             <span class="tag">Scikit-Learn</span>
-            <span class="tag">End-to-End AI Pipelines</span>
-            <span class="tag">NLP Text Preprocessing (Regex, NLTK)</span>
             <span class="tag">Multi-Horizon Forecasting</span>
             <span class="tag">Model Evaluation (MAPE, Confusion Matrix)</span>
           </div>
