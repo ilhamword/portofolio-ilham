@@ -782,7 +782,7 @@ function initEkycRagPlayground() {
     }
 
     const asksFraud =
-      /\b(facenet|l2|ela|error level|ltv|loan[- ]to[- ]value|threshold|ambang|biometrik|biometric|spoof|forger|pemalsuan|ktp palsu|editan|selfie|liveness|wajah|deepfake|fraud|0\.62|0\.35)\b/.test(
+      /\b(facenet|512[- ]?d|l2|cosine|ela|error level|photoshop|tamper|ltv|loan[- ]to[- ]value|threshold|ambang|biometrik|biometric|spoof|forger|pemalsuan|ktp palsu|editan|selfie|liveness|laplacian|wajah|deepfake|fraud|0\.85|0\.62|0\.35|12\.0|30\.0)\b/.test(
         q
       ) || /95\s*%/.test(q);
     if (asksFraud) {
@@ -791,8 +791,8 @@ function initEkycRagPlayground() {
           statusLabel: en ? 'ACCESS DENIED (RBAC)' : 'AKSES DITOLAK (RBAC)',
           pillClass: 'rag-status-pill--denied',
           answer: en
-            ? `Role "${role}" is restricted to PUBLIC_INTERNAL. Exact fraud & biometric thresholds (POJK-FRD-003) are classified CONFIDENTIAL_COMPLIANCE to prevent adversarial threshold gaming. Switch to COMPLIANCE_ANALYST or RISK_DIRECTOR above and re-run this question!`
-            : `Peran "${role}" dibatasi hanya pada PUBLIC_INTERNAL. Ambang batas fraud & biometrik (POJK-FRD-003) berklasifikasi CONFIDENTIAL_COMPLIANCE agar penjahat tidak bisa mengakali batas skor. Coba klik role COMPLIANCE_ANALYST atau RISK_DIRECTOR di atas lalu tanya lagi!`,
+            ? `Role "${role}" is restricted to PUBLIC_INTERNAL. Exact fraud & biometric thresholds (POJK-FRD-003 & BUKU_PANDUAN_AUDIT_EKYC) are classified CONFIDENTIAL_COMPLIANCE to prevent adversarial threshold gaming. Switch to COMPLIANCE_ANALYST or RISK_DIRECTOR above and re-run this question!`
+            : `Peran "${role}" dibatasi hanya pada PUBLIC_INTERNAL. Ambang batas fraud & biometrik (POJK-FRD-003 & BUKU_PANDUAN_AUDIT_EKYC) berklasifikasi CONFIDENTIAL_COMPLIANCE agar penjahat tidak bisa mengakali batas skor. Coba klik role COMPLIANCE_ANALYST atau RISK_DIRECTOR di atas lalu tanya lagi!`,
           citations: [],
         };
       }
@@ -800,9 +800,32 @@ function initEkycRagPlayground() {
         statusLabel: en ? 'ALLOWED — CONFIDENTIAL_COMPLIANCE' : 'DIIZINKAN — CONFIDENTIAL_COMPLIANCE',
         pillClass: 'rag-status-pill--allowed',
         answer: en
-          ? 'Under POJK-FRD-003 Hard Escalation Rules: (1) Biometric selfie FaceNet L2 distance > 0.62 -> mandatory Manual Liveness Review; (2) ID card ELA tampering index > 0.35 -> immediate KTP Forgery Hold; (3) Credit LTV > 95% paired with incomplete KYC -> escalated to Credit Risk Committee.'
-          : 'Sesuai aturan eskalasi POJK-FRD-003: (1) Jarak biometrik FaceNet L2 > 0.62 -> wajib Review Liveness Manual; (2) Indeks manipulasi ELA e-KTP > 0.35 -> blokir otomatis indikasi pemalsuan KTP; (3) Rasio kredit LTV > 95% dengan KYC belum lengkap -> eskalasi ke Komite Risiko Kredit.',
-        citations: ['POJK-FRD-003 (CONFIDENTIAL_COMPLIANCE)'],
+          ? 'Aligned Core e-KYC & Audit Policy Thresholds: (1) FaceNet InceptionResnetV1 (512-D): primary hard-pass limit L2 <= 0.85 & Cosine >= 0.60 (with stricter L2 > 0.62 flagged for Manual Review); (2) Active Liveness texture Laplacian Variance >= 30.0 (below 25.0 = screen/print spoof); (3) Photoshop / JPEG ELA Forensics: authentic std <= 12.0 (std > 12.0, max > 220, or normalized ELA > 0.35 -> REJECTED Tampered); (4) Credit LTV > 95% escalates to Credit Risk Committee.'
+          : 'Ambang Batas Terpadu e-KYC & Audit POJK-FRD-003: (1) FaceNet InceptionResnetV1 (512-D): batas keras lolos L2 <= 0.85 & Cosine >= 0.60 (plus zona L2 > 0.62 masuk Review Manual ketat); (2) Tekstur Active Liveness Laplacian >= 30.0 (< 25.0 terdeteksi layar/cetak); (3) SOP Photoshop / JPEG ELA: asli std <= 12.0 (std > 12.0, max > 220, atau indeks ELA > 0.35 -> REJECTED Tampered); (4) Rasio LTV kredit > 95% eskalasi ke Komite Risiko.',
+        citations: ['POJK-FRD-003 (CONFIDENTIAL_COMPLIANCE)', 'BUKU_PANDUAN_AUDIT_EKYC_DAN_REGULASI_OJK_2026.pdf'],
+      };
+    }
+
+    const asksOcrOrHybrid =
+      /\b(easyocr|craft|crnn|bilstm|ocr|pytorch|cuda|clahe|warp|gemini|openai|mysql|ekyc_bank_db|failover|statistik|hari ini|approval rate|10 transaksi)\b/.test(
+        q
+      );
+    if (asksOcrOrHybrid) {
+      const includeMysqlStats = profile.level >= 2;
+      const statsNote = includeMysqlStats
+        ? en
+          ? ' Live MySQL audit example (`ekyc_bank_db.audit_records`): 10 transactions (7 Approved, 3 Rejected Fraud, 70.0% Approval Rate) with transparent SQLite failover (`ekyc_audit.db`).'
+          : ' Contoh statistik audit MySQL (`ekyc_bank_db.audit_records`): 10 transaksi (7 Approved, 3 Ditolak Fraud, Approval Rate 70.0%) lengkap dengan failover otomatis SQLite (`ekyc_audit.db`).'
+        : en
+          ? ' Note: Switch to COMPLIANCE_ANALYST or RISK_DIRECTOR to inspect live MySQL transaction counters alongside OCR architecture.'
+          : ' Catatan: Pindahkan role ke COMPLIANCE_ANALYST atau RISK_DIRECTOR untuk melihat detail angka statistik transaksi MySQL beserta arsitektur OCR.';
+      return {
+        statusLabel: en ? 'ALLOWED — ARCHITECTURE SPEC' : 'DIIZINKAN — SPESIFIKASI ARSITEKTUR',
+        pillClass: 'rag-status-pill--allowed',
+        answer: en
+          ? `Core Verification Pipeline runs on-premise EasyOCR (CRAFT + CRNN BiLSTM) on PyTorch CUDA + OpenCV CLAHE/4-point warp (zero external KTP image upload). The decoupled Compliance Copilot indexes BUKU_PANDUAN_AUDIT_EKYC PDF + POJK/SOP markdowns + MySQL telemetry using Hybrid 3-Tier generation (optional Gemini 1.5 Flash if key configured, with automatic fallback to Local Semantic RAG Engine).${statsNote}`
+          : `Pipeline Utama KTP memakai EasyOCR lokal (CRAFT + CRNN BiLSTM) di PyTorch CUDA + OpenCV CLAHE/4-point warp (nol gambar KTP dikirim ke cloud luar). Modul AI Compliance Copilot mengindeks BUKU_PANDUAN_AUDIT_EKYC PDF + Markdown POJK/SOP + MySQL via arsitektur Hybrid 3-Lapis (opsional Gemini 1.5 Flash jika API key diisi, dan otomatis fallback aman ke Local Semantic RAG Engine).${statsNote}`,
+        citations: ['POJK-PRIV-002 (PUBLIC_INTERNAL)', 'BUKU_PANDUAN_AUDIT_EKYC_DAN_REGULASI_OJK_2026.pdf'],
       };
     }
 
