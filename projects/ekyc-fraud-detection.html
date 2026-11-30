@@ -412,8 +412,8 @@
                 <i data-lucide="scan-face"></i>
               </div>
               <span class="workflow-stage__name" data-i18n="ekyc.arch.t1_title">Active Liveness Detection</span>
-              <span class="workflow-stage__desc" data-i18n="ekyc.arch.t1_desc">MediaPipe-powered 3-stage challenge-response test paired with Error Level Analysis (ELA) to block screen replay attacks.</span>
-              <span class="workflow-stage__badge">MediaPipe + ELA</span>
+              <span class="workflow-stage__desc" data-i18n="ekyc.arch.t1_desc">3-stage OpenCV + Canvas motion challenge verified against frame-cloning, Laplacian texture checks, and YCrCb skin analysis.</span>
+              <span class="workflow-stage__badge">3-Stage Liveness + ELA</span>
             </div>
 
             <div class="workflow-stage">
@@ -476,7 +476,7 @@
                     data-src="/projects/ekyc/ekyc-selfie-guide.png"
                     data-badge="1. Panduan Selfie &amp; Liveness"
                     data-caption-key="ekyc.pipe.cap_selfie"
-                    data-tags="MediaPipe Mesh, Oval Guide, Anti-Screen Replay"
+                    data-tags="3-Stage Motion Capture, Oval Guide, Anti-Clone Check"
                     data-i18n="ekyc.pipe.tab_selfie">
                     1. Selfie &amp; Liveness Guide
                   </button>
@@ -547,9 +547,9 @@
                     <strong>Live Selfie Capture Guide:</strong> Real-time browser guidance circle ensuring optimal facial alignment and natural ambient lighting before initiating active liveness tests.
                   </div>
                   <div style="display: flex; gap: 6px; flex-wrap: wrap;" id="ekycPipeTags">
-                    <span class="tag tag--accent" style="font-size: 0.68rem; padding: 2px 8px;">MediaPipe Mesh</span>
+                    <span class="tag tag--accent" style="font-size: 0.68rem; padding: 2px 8px;">3-Stage Motion Capture</span>
                     <span class="tag" style="font-size: 0.68rem; padding: 2px 8px;">Oval Guide</span>
-                    <span class="tag" style="font-size: 0.68rem; padding: 2px 8px;">Anti-Screen Replay</span>
+                    <span class="tag" style="font-size: 0.68rem; padding: 2px 8px;">Anti-Clone Check</span>
                   </div>
                 </div>
               </div>
@@ -765,7 +765,7 @@
                 </div>
                 <div class="pipe-showcase-right">
                   <div id="ekycRagCaption" class="pipe-step-card" data-i18n-html="ekyc.rag.cap_kb">
-                    <strong>RAG Knowledge Base Ingestion:</strong> Ingestion pipeline parsing statutory banking PDF guidelines (POJK No. 12/2017 &amp; 23/2019) and fraud escalation SOPs into high-density vector chunks.
+                    <strong>RAG Knowledge Base Ingestion:</strong> TF-IDF cosine vector indexing (Word 1-2gram &amp; Char 3-5gram) over the audit handbook PDF (aligned with POJK No. 12/2017, 23/2019 &amp; UU PDP 27/2022) and fraud SOP Markdown files.
                   </div>
                   <div style="display: flex; gap: 6px; flex-wrap: wrap;" id="ekycRagTags">
                     <span class="tag tag--accent" style="font-size: 0.68rem; padding: 2px 8px;">Semantic RAG</span>
@@ -838,7 +838,7 @@
               </div>
               <div class="governance-list__item">
                 <i data-lucide="arrow-right-circle"></i>
-                <span data-i18n-html="ekyc.gov.d3"><strong>Citation-Grounded RAG over Open Prompting:</strong> Copilot responses require chunk-level references to POJK No. 12/2017 &amp; 23/2019 chapters plus live SQL telemetry rather than generic LLM priors.</span>
+                <span data-i18n-html="ekyc.gov.d3"><strong>PII-Isolated Vector RAG &amp; Masked Webhooks:</strong> Individual customer records never leave local inference; external LLM prompts see only handbook chunks &amp; anonymous totals, while webhooks transmit masked + SHA-256 NIKs with HMAC-SHA256 signatures.</span>
               </div>
             </div>
           </div>

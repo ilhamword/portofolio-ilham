@@ -823,8 +823,8 @@ function initEkycRagPlayground() {
         statusLabel: en ? 'ALLOWED — ARCHITECTURE SPEC' : 'DIIZINKAN — SPESIFIKASI ARSITEKTUR',
         pillClass: 'rag-status-pill--allowed',
         answer: en
-          ? `Core Verification Pipeline runs on-premise EasyOCR (CRAFT + CRNN BiLSTM) on PyTorch CUDA + OpenCV CLAHE/4-point warp (zero external KTP image upload). The decoupled Compliance Copilot indexes BUKU_PANDUAN_AUDIT_EKYC PDF + POJK/SOP markdowns + MySQL telemetry using Hybrid 3-Tier generation (optional Gemini 1.5 Flash if key configured, with automatic fallback to Local Semantic RAG Engine).${statsNote}`
-          : `Pipeline Utama KTP memakai EasyOCR lokal (CRAFT + CRNN BiLSTM) di PyTorch CUDA + OpenCV CLAHE/4-point warp (nol gambar KTP dikirim ke cloud luar). Modul AI Compliance Copilot mengindeks BUKU_PANDUAN_AUDIT_EKYC PDF + Markdown POJK/SOP + MySQL via arsitektur Hybrid 3-Lapis (opsional Gemini 1.5 Flash jika API key diisi, dan otomatis fallback aman ke Local Semantic RAG Engine).${statsNote}`,
+          ? `Core Verification Pipeline runs on-premise EasyOCR (CRAFT + CRNN BiLSTM) on PyTorch CUDA + OpenCV CLAHE/4-point warp + multi-frame anti-clone active liveness + Dukcapil region checks (zero cloud KTP upload). Compliance Copilot uses TF-IDF Cosine Vector Retrieval with strict PII isolation (customer lookups stay 100% local; Gemini 1.5 Flash sees only policy chunks & anonymous totals; webhooks send masked+SHA-256 NIK with HMAC-SHA256 signatures).${statsNote}`
+          : `Pipeline Utama KTP memakai EasyOCR lokal (CRAFT + CRNN BiLSTM) di PyTorch CUDA + OpenCV CLAHE/4-point warp + validasi liveness multi-frame anti-kloning + pengecekan wilayah Dukcapil. Modul AI Compliance Copilot memakai Vector Cosine Retrieval (TF-IDF) dengan isolasi PII ketat (lookup nasabah tetap 100% lokal; Gemini 1.5 Flash hanya menerima teks SOP & statistik agregat; webhook hanya mengirim NIK tersensor + SHA-256 bertanda tangan HMAC-SHA256).${statsNote}`,
         citations: ['POJK-PRIV-002 (PUBLIC_INTERNAL)', 'BUKU_PANDUAN_AUDIT_EKYC_DAN_REGULASI_OJK_2026.pdf'],
       };
     }
