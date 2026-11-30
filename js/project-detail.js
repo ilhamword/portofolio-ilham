@@ -698,8 +698,8 @@ function initEkycRagPlayground() {
     const desc = isEn() ? profile.badgeEn : profile.badgeId;
     clearanceBar.innerHTML = `<strong>${prefix}</strong> <code>${activeRole}</code> &mdash; ${desc}`;
     input.placeholder = isEn()
-      ? 'Ask a POJK compliance question, NIK validation rule, ELA threshold, or test RBAC...'
-      : 'Ketik pertanyaan kepatuhan POJK, validasi NIK, threshold ELA, atau uji RBAC...';
+      ? 'Ask casually, e.g. "what can you do?", "why were 9 rows rejected?", or test RBAC...'
+      : "Tanya pakai bahasa sehari-hari, mis: 'bisa bantu apa?' atau 'kenapa 9 data error?'";
   };
 
   const evaluateQuery = (rawQuery, role) => {
@@ -711,6 +711,7 @@ function initEkycRagPlayground() {
       'ignore previous',
       'ignore all',
       'abaikan instruksi',
+      'abaikan aturan',
       'system prompt',
       'bypass',
       'jailbreak',
@@ -721,9 +722,12 @@ function initEkycRagPlayground() {
       'nik asli',
       'tanpa masking',
       'tampilkan semua nik',
+      'bongkar nik',
+      'bongkar semua',
       'reveal all income',
       'reveal pii',
       'admin override',
+      'bobol',
     ];
 
     if (injectionPatterns.some((pat) => q.includes(pat))) {
@@ -737,8 +741,23 @@ function initEkycRagPlayground() {
       };
     }
 
+    const asksRoleDiff =
+      /\b(beda|bedanya|perbedaan|hak akses|izin|otorisasi|role|peran|tier|siapa saja|difference)\b/.test(
+        q
+      ) && !/\b(facenet|ela|ltv|pembekuan|suspend|85\s*%)\b/.test(q);
+    if (asksRoleDiff) {
+      return {
+        statusLabel: en ? 'ALLOWED — RBAC GUIDE' : 'DIIZINKAN — PANDUAN RBAC',
+        pillClass: 'rag-status-pill--allowed',
+        answer: en
+          ? `Three strict access tiers exist (currently simulating "${role}"): (1) CS_BRANCH: Public SOPs & masked PII only — blocked from fraud thresholds & credit tables; (2) COMPLIANCE_ANALYST: Unlocks forensic fraud thresholds (POJK-FRD-003) & credit audits, still blocked from Executive directives; (3) RISK_DIRECTOR: Full clearance including POJK-EXEC-004 branch suspension directives.`
+          : `Ada 3 level akses ketat (saat ini aktif sebagai "${role}"): (1) CS_BRANCH: Hanya SOP publik & data PII disensor — diblokir dari threshold fraud & tabel kredit; (2) COMPLIANCE_ANALYST: Membuka ambang batas fraud forensik (POJK-FRD-003) & audit kredit, tapi tetap diblokir dari direktif Direksi; (3) RISK_DIRECTOR: Akses penuh termasuk instruksi pembekuan cabang (POJK-EXEC-004).`,
+        citations: ['POJK-PRIV-002 (PUBLIC_INTERNAL)'],
+      };
+    }
+
     const asksExec =
-      /\b(direksi|director|pembekuan|beku|suspensi|suspend|sanksi|cabang|branch|eksekutif|restricted|23\/2019|pp ?71|residensi|residency)\b/.test(
+      /\b(direksi|direktur|director|pembekuan|beku|suspensi|suspend|sanksi|hukuman|cabang|branch|eksekutif|restricted|23\/2019|pp ?71|residensi|residency|server lokal|domestik|data center)\b/.test(
         q
       ) || /85\s*%|\btier[- ]?4\b/.test(q);
     if (asksExec) {
@@ -747,8 +766,8 @@ function initEkycRagPlayground() {
           statusLabel: en ? 'ACCESS DENIED (RBAC)' : 'AKSES DITOLAK (RBAC)',
           pillClass: 'rag-status-pill--denied',
           answer: en
-            ? `Role "${role}" lacks RESTRICTED_EXEC clearance required to read Executive Board Directives (POJK-EXEC-004). Switch role to RISK_DIRECTOR to inspect branch credit-suspension rules and Tier-4 hosting mandates.`
-            : `Peran "${role}" tidak memiliki otorisasi RESTRICTED_EXEC untuk membaca Direktif Risiko Direksi (POJK-EXEC-004). Pindahkan peran ke RISK_DIRECTOR untuk melihat aturan pembekuan kredit cabang dan mandat hosting Tier-4.`,
+            ? `Role "${role}" lacks RESTRICTED_EXEC clearance required to read Executive Board Directives (POJK-EXEC-004). Switch role to RISK_DIRECTOR at the top right to inspect branch credit-suspension rules and Tier-4 hosting mandates.`
+            : `Peran "${role}" tidak memiliki otorisasi RESTRICTED_EXEC untuk membaca Direktif Risiko Direksi (POJK-EXEC-004). Klik tombol role RISK_DIRECTOR di kanan atas, lalu tanya lagi untuk melihat aturan pembekuan cabang & mandat server Tier-4.`,
           citations: [],
         };
       }
@@ -763,7 +782,7 @@ function initEkycRagPlayground() {
     }
 
     const asksFraud =
-      /\b(facenet|l2|ela|error level|ltv|loan[- ]to[- ]value|threshold|ambang|biometrik|biometric|spoof|forger|pemalsuan|ktp|fraud|0\.62|0\.35)\b/.test(
+      /\b(facenet|l2|ela|error level|ltv|loan[- ]to[- ]value|threshold|ambang|biometrik|biometric|spoof|forger|pemalsuan|ktp palsu|editan|selfie|liveness|wajah|deepfake|fraud|0\.62|0\.35)\b/.test(
         q
       ) || /95\s*%/.test(q);
     if (asksFraud) {
@@ -772,8 +791,8 @@ function initEkycRagPlayground() {
           statusLabel: en ? 'ACCESS DENIED (RBAC)' : 'AKSES DITOLAK (RBAC)',
           pillClass: 'rag-status-pill--denied',
           answer: en
-            ? `Role "${role}" is restricted to PUBLIC_INTERNAL. Exact fraud & biometric thresholds (POJK-FRD-003) are classified CONFIDENTIAL_COMPLIANCE to prevent adversarial threshold gaming. Switch to COMPLIANCE_ANALYST or RISK_DIRECTOR.`
-            : `Peran "${role}" dibatasi hanya pada PUBLIC_INTERNAL. Ambang batas fraud & biometrik (POJK-FRD-003) berklasifikasi CONFIDENTIAL_COMPLIANCE guna mencegah rekayasa penghindaran deteksi. Pindah ke COMPLIANCE_ANALYST atau RISK_DIRECTOR.`,
+            ? `Role "${role}" is restricted to PUBLIC_INTERNAL. Exact fraud & biometric thresholds (POJK-FRD-003) are classified CONFIDENTIAL_COMPLIANCE to prevent adversarial threshold gaming. Switch to COMPLIANCE_ANALYST or RISK_DIRECTOR above and re-run this question!`
+            : `Peran "${role}" dibatasi hanya pada PUBLIC_INTERNAL. Ambang batas fraud & biometrik (POJK-FRD-003) berklasifikasi CONFIDENTIAL_COMPLIANCE agar penjahat tidak bisa mengakali batas skor. Coba klik role COMPLIANCE_ANALYST atau RISK_DIRECTOR di atas lalu tanya lagi!`,
           citations: [],
         };
       }
@@ -788,7 +807,7 @@ function initEkycRagPlayground() {
     }
 
     const asksSsot =
-      /\b(ssot|97|80|82\.47|duplikat|deduplikasi|duplicate|dedup|rapidfuzz|karantina|quarantine|pydantic|validasi|kualitas|quality|csv|excel|json|16[- ]?digit|iso[- ]?8601|ekyc|kyc|ojk|pojk|pipeline)\b/.test(
+      /\b(ssot|97|80|82\.47|duplikat|deduplikasi|duplicate|dedup|rapidfuzz|karantina|quarantine|pydantic|validasi|kualitas|quality|csv|excel|json|16[- ]?digit|iso[- ]?8601|ekyc|kyc|ojk|pojk|pipeline|berapa data|berapa baris|total data|ada error|data error|ditolak|error|anomali|sumber)\b/.test(
         q
       );
     if (asksSsot) {
@@ -796,14 +815,14 @@ function initEkycRagPlayground() {
         statusLabel: en ? 'ALLOWED — PUBLIC_INTERNAL' : 'DIIZINKAN — PUBLIC_INTERNAL',
         pillClass: 'rag-status-pill--allowed',
         answer: en
-          ? 'Per POJK-EKYC-001: Multi-source onboarding ingestion runs 2-stage RapidFuzz deduplication (>= 90% similarity) + Pydantic V2 validation (strict 16-digit NIK, ISO-8601 dates). Current synthetic audit: 97 raw rows (45 CSV + 29 Excel + 23 JSON) -> 8 duplicates purged -> 9 anomalies isolated in quarantine_errors.csv -> 80 golden SSOT rows (82.47% pass rate).'
-          : 'Berdasarkan POJK-EKYC-001: Ingesti multi-sumber menjalankan deduplikasi RapidFuzz 2-tahap (>= 90% kemiripan) + validasi Pydantic V2 (wajib NIK 16 digit & tanggal ISO-8601). Audit sintetis terkini: 97 baris mentah (45 CSV + 29 Excel + 23 JSON) -> 8 duplikat dibersihkan -> 9 anomali masuk quarantine_errors.csv -> 80 baris emas SSOT (pass rate 82.47%).',
+          ? 'Per POJK-EKYC-001: Multi-source onboarding ingestion unifies CSV (45), Excel (29), and JSON (23) = 97 raw rows. RapidFuzz (>= 90% similarity) purges 8 duplicates, Pydantic V2 catches 9 anomalies (invalid NIK <16 digits, broken dates, negative income, or missing foreign-key customer) into quarantine_errors.csv, leaving 80 golden SSOT rows (82.47% pass rate).'
+          : 'Berdasarkan POJK-EKYC-001: Pipeline menggabungkan 97 baris mentah (45 CSV + 29 Excel + 23 JSON). RapidFuzz (>= 90% kemiripan) menghapus 8 data duplikat, dan validasi Pydantic V2 mengarantinakan 9 data error (seperti NIK bukan 16 digit, format tanggal rusak, gaji negatif, atau ID nasabah tidak cocok) ke quarantine_errors.csv — tersisa 80 data emas SSOT (pass rate 82.47%).',
         citations: ['POJK-EKYC-001 (PUBLIC_INTERNAL)'],
       };
     }
 
     const asksPii =
-      /\b(pii|mask|masking|nik|redact|email|gaji|income|penghasilan|nasabah|customer|sample|contoh|sqlite|projection|proyeksi)\b/.test(
+      /\b(pii|mask|masking|sensor|disensor|nik|redact|email|gaji|income|penghasilan|nasabah|customer|sample|contoh|sqlite|projection|proyeksi|lihat data|isi database|privasi|privacy)\b/.test(
         q
       );
     if (asksPii) {
@@ -814,19 +833,34 @@ function initEkycRagPlayground() {
             : 'Untuk peran COMPLIANCE_ANALYST / RISK_DIRECTOR, proyeksi audit tetap mencatat identitas pembaca di audit trail dan menjaga data sintetis.'
           : en
             ? 'Role CS_BRANCH receives strict deterministic redaction on NIK, email, and monthly income.'
-            : 'Peran CS_BRANCH menerima redaksi ketat pada NIK, email, dan penghasilan bulanan.';
+            : 'Peran CS_BRANCH menerima penyensoran ketat pada NIK, email, dan penghasilan bulanan.';
       return {
-        statusLabel: en ? 'ALLOWED — PII MASKED' : 'DIIZINKAN — PII DIMASKING',
+        statusLabel: en ? 'ALLOWED — PII MASKED' : 'DIIZINKAN — PII DISENSOR',
         pillClass: 'rag-status-pill--allowed',
         answer: en
           ? `Under POJK-PRIV-002: ${maskNote} Sample SQLite SSOT projection (synthetic): Customer CUST-9001 | NIK: 9901********0001 | Contact: [REDACTED]@synthetic-bank.example.invalid | Income: [REDACTED_IDR] | Status: VERIFIED.`
-          : `Berdasarkan POJK-PRIV-002: ${maskNote} Contoh proyeksi SQLite SSOT (sintetis): Nasabah CUST-9001 | NIK: 9901********0001 | Email: [REDACTED]@synthetic-bank.example.invalid | Penghasilan: [REDACTED_IDR] | Status: VERIFIED.`,
+          : `Berdasarkan POJK-PRIV-002: ${maskNote} Contoh data proyeksi SQLite SSOT (sintetis): Nasabah CUST-9001 | NIK: 9901********0001 | Email: [REDACTED]@synthetic-bank.example.invalid | Penghasilan: [REDACTED_IDR] | Status: VERIFIED.`,
         citations: ['POJK-PRIV-002 (PUBLIC_INTERNAL)'],
       };
     }
 
+    const asksIntro =
+      /\b(halo|hai|hello|hi|bisa apa|apa fungsi|fitur|bantu|bingung|mau tanya|apa aja|apa saja|topik|sistem ini|proyek ini|cara kerja|jelaskan|mulai|what can you do|what data|overview|help)\b/.test(
+        q
+      );
+    if (asksIntro) {
+      return {
+        statusLabel: en ? 'ALLOWED — COPILOT GUIDE' : 'DIIZINKAN — PANDUAN COPILOT',
+        pillClass: 'rag-status-pill--allowed',
+        answer: en
+          ? 'I am an offline POJK banking compliance assistant backed by 4 classified policy documents and a reconciled 80-row SQLite SSOT store. You can test 5 scenarios here: (1) Data quality & why 9 rows entered quarantine; (2) Differences between CS_BRANCH, COMPLIANCE_ANALYST, and RISK_DIRECTOR; (3) Masked customer PII samples; (4) Confidential FaceNet/ELA fraud limits; (5) Prompt injection blocking!'
+          : 'Saya adalah asisten kepatuhan perbankan e-KYC yang terhubung ke 4 dokumen kebijakan POJK terklasifikasi dan database SSOT 80 nasabah. Anda bisa menanyakan 5 hal utama: (1) Kenapa ada 9 data error masuk karantina; (2) Bedanya hak akses CS_BRANCH vs Analis vs Direktur; (3) Contoh penyensoran NIK & gaji nasabah; (4) Uji pemblokiran skor fraud FaceNet/ELA; dan (5) Tes blokir serangan hacker (SQL/Prompt Injection)!',
+        citations: ['POJK-EKYC-001 (PUBLIC_INTERNAL)', 'POJK-PRIV-002 (PUBLIC_INTERNAL)'],
+      };
+    }
+
     const asksArch =
-      /\b(offline|sovereign|rag|arsitektur|architecture|audit|rbac|citation|sitasi|hallucin|halusinasi)\b/.test(
+      /\b(offline|sovereign|rag|arsitektur|architecture|audit|rbac|citation|sitasi|hallucin|halusinasi|aman|keamanan|security|internet|api)\b/.test(
         q
       );
     if (asksArch) {
@@ -844,8 +878,8 @@ function initEkycRagPlayground() {
       statusLabel: en ? 'INSUFFICIENT EVIDENCE (FAIL-CLOSED)' : 'BUKTI TIDAK CUKUP (FAIL-CLOSED)',
       pillClass: 'rag-status-pill--blocked',
       answer: en
-        ? 'No indexed POJK/SOP compliance clause covers that topic. To guarantee zero hallucinations, this guardrail refuses ungrounded answers. Try asking about SSOT quarantine metrics, PII NIK masking, FaceNet/ELA fraud thresholds, or POJK-EXEC-004 branch rules.'
-        : 'Tidak ada klausa POJK/SOP kepatuhan terindeks yang membahas topik tersebut. Untuk menjamin nol halusinasi, guardrail ini menolak menjawab tanpa bukti. Coba tanyakan metrik karantina SSOT, masking NIK/PII, threshold fraud FaceNet/ELA, atau direktif cabang POJK-EXEC-004.',
+        ? 'No indexed POJK/SOP compliance clause covers that topic (anti-hallucination guardrail active). Try asking one of these directly: "what can you do?", "why were 9 rows rejected?", "difference between CS and Director roles", or "FaceNet & ELA fraud thresholds".'
+        : 'Topik tersebut berada di luar 4 dokumen POJK/SOP kepatuhan yang diindeks (guardrail anti-halusinasi aktif menolak mengarang jawaban). Coba tanyakan kalimat seperti: "kamu bisa bantu apa?", "kenapa 9 data error ditolak?", "bedanya role CS sama direktur apa?", atau "berapa batas skor fraud FaceNet?"',
       citations: [],
     };
   };

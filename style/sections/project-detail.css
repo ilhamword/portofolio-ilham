@@ -1375,6 +1375,36 @@
   color: var(--color-text);
 }
 
+#ekyc-chatbot-section {
+  scroll-margin-top: 88px;
+}
+
+.rag-guide-banner {
+  padding: 10px 16px;
+  background: #EFF6FF;
+  border-bottom: 1px solid #DBEAFE;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #1E3A8A;
+}
+
+.rag-guide-banner code {
+  background: #FFFFFF;
+  border: 1px solid #BFDBFE;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.74rem;
+  color: #1E40AF;
+}
+
+.rag-chips-heading {
+  width: 100%;
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin-bottom: 2px;
+}
+
 .rag-chat-window {
   height: 360px;
   overflow-y: auto;
