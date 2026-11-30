@@ -1,7 +1,7 @@
 /* ===== Contact Section ===== */
 
 .contact__content {
-  max-width: 560px;
+  max-width: 760px;
 }
 
 .contact__description {
@@ -12,8 +12,8 @@
 }
 
 .contact__links {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
   gap: var(--space-md);
 }
 
@@ -97,6 +97,10 @@
 
 /* --- Responsive --- */
 @media (max-width: 767px) {
+  .contact__links {
+    grid-template-columns: 1fr;
+  }
+
   .contact__link {
     padding: var(--space-md);
   }

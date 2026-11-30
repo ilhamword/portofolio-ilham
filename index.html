@@ -338,22 +338,22 @@
           <button type="button" class="filter-btn filter-btn--active" data-filter="all" aria-pressed="true">
             <i data-lucide="layout-grid"></i>
             <span data-i18n="projects.filter.all">All Projects</span>
-            <span class="filter-btn__count">5</span>
+            <span class="filter-btn__count">6</span>
           </button>
           <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false">
             <i data-lucide="sparkles"></i>
             <span data-i18n="projects.filter.ai">Applied AI &amp; RAG</span>
-            <span class="filter-btn__count">2</span>
+            <span class="filter-btn__count">3</span>
           </button>
           <button type="button" class="filter-btn" data-filter="data" aria-pressed="false">
             <i data-lucide="database"></i>
             <span data-i18n="projects.filter.data">Data Pipelines &amp; Validation</span>
-            <span class="filter-btn__count">3</span>
+            <span class="filter-btn__count">4</span>
           </button>
           <button type="button" class="filter-btn" data-filter="enterprise" aria-pressed="false">
             <i data-lucide="shield-check"></i>
             <span data-i18n="projects.filter.enterprise">Enterprise &amp; Access Governance</span>
-            <span class="filter-btn__count">3</span>
+            <span class="filter-btn__count">4</span>
           </button>
         </div>
       </div>
@@ -483,6 +483,73 @@
               </div>
               <div class="card-mini-window__body" style="padding: 0; background: #0B1120; overflow: hidden;">
                 <img src="/projects/ekyc/ekyc-admin-dashboard.png" alt="e-KYC Compliance Operations Center" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Featured: Sovereign SSOT Data Hub & Access-Controlled RAG -->
+        <article class="project-card project-card--featured reveal" data-categories="ai data enterprise">
+          <div class="project-card__content">
+            <span class="project-card__label">
+              <i data-lucide="database" style="width:12px;height:12px;"></i>
+              <span data-i18n="projects.ssot.badge">Open-Source Data &amp; AI Governance</span>
+            </span>
+            <h3 class="project-card__title" data-i18n="projects.ssot.title">Sovereign SSOT Data Hub &amp; Access-Controlled RAG</h3>
+            <p class="project-card__description" data-i18n="projects.ssot.desc">
+              A reproducible open-source Single Source of Truth (SSOT) data integration pipeline built with synthetic corporate datasets. Unifies dirty CSV, Excel, and JSON multi-unit inputs into SQLite with Pydantic V2 contracts, RapidFuzz deduplication, quarantine logging, PII masking, RBAC, and offline citation-grounded RAG verified by pytest.
+            </p>
+            <div class="project-card__highlights">
+              <div class="project-card__highlight">
+                <i data-lucide="layers" style="width:14px;height:14px;"></i>
+                <span data-i18n="projects.ssot.h1">Multi-format unification (CSV + Excel + JSON) into 3NF SQLite</span>
+              </div>
+              <div class="project-card__highlight">
+                <i data-lucide="check-square" style="width:14px;height:14px;"></i>
+                <span data-i18n="projects.ssot.h2">Pydantic validation + RapidFuzz dedup &amp; quarantine error logs</span>
+              </div>
+              <div class="project-card__highlight">
+                <i data-lucide="lock" style="width:14px;height:14px;"></i>
+                <span data-i18n="projects.ssot.h3">Role-scoped RAG pre-filtering with PII redaction &amp; citations</span>
+              </div>
+              <div class="project-card__highlight">
+                <i data-lucide="file-check-2" style="width:14px;height:14px;"></i>
+                <span data-i18n="projects.ssot.h4">9/9 pytest suite passing + Data Dictionary &amp; JSON audit report</span>
+              </div>
+            </div>
+            <div class="project-card__tags">
+              <span class="tag tag--accent">Open Source (9/9 Pytest)</span>
+              <span class="tag tag--accent">Python &amp; SQL</span>
+              <span class="tag">Pydantic V2</span>
+              <span class="tag">RapidFuzz</span>
+              <span class="tag">Offline Cited RAG</span>
+              <span class="tag">PII Masking &amp; RBAC</span>
+              <span class="tag">Data Dictionary</span>
+            </div>
+            <div class="project-card__footer" style="gap: 18px;">
+              <a href="https://github.com/ilhamword?tab=repositories" target="_blank" rel="noopener noreferrer" class="project-card__link" style="color: var(--color-text-secondary);">
+                <i data-lucide="github" style="width:16px;height:16px;"></i>
+                <span data-i18n="projects.view_github">GitHub Code</span>
+              </a>
+              <a href="/projects/sovereign-ssot-rag.html" class="project-card__link">
+                <span data-i18n="projects.view_detail">View Detail</span>
+                <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Featured Visual Window Mockup -->
+          <div class="project-card__visual">
+            <div class="card-mini-window">
+              <div class="card-mini-window__bar">
+                <div class="card-mini-window__dots">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="card-mini-window__title">sovereign-ssot :: audit-pipeline</span>
+                <span class="card-mini-window__badge">80/97 SSOT | 9/9 Pytest</span>
+              </div>
+              <div class="card-mini-window__body" style="padding: 8px; background: #FFFFFF; overflow: hidden;">
+                <img src="/projects/ssot/ssot_architecture_flow.png" alt="Sovereign SSOT Data Integration & Access-Controlled RAG Architecture" style="width: 100%; height: auto; display: block;" />
               </div>
             </div>
           </div>
@@ -1212,6 +1279,20 @@
             <div class="contact__link-info">
               <span class="contact__link-label">LinkedIn</span>
               <span class="contact__link-value">Muhamad Ilham</span>
+            </div>
+          </a>
+
+          <!-- GitHub -->
+          <a href="https://github.com/ilhamword" target="_blank" rel="noopener noreferrer" class="contact__link" title="https://github.com/ilhamword">
+            <div class="contact__link-icon" style="background-color: #F1F5F9; color: #0F172A;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                <path d="M9 18c-4.51 2-5-2-7-2"></path>
+              </svg>
+            </div>
+            <div class="contact__link-info">
+              <span class="contact__link-label">GitHub</span>
+              <span class="contact__link-value">github.com/ilhamword</span>
             </div>
           </a>
 

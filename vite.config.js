@@ -33,6 +33,7 @@ export default defineConfig({
         umpropInti: resolve(__dirname, 'projects/umprop-inti.html'),
         ekycFraudDetection: resolve(__dirname, 'projects/ekyc-fraud-detection.html'),
         itbHealthcare: resolve(__dirname, 'projects/itb-healthcare.html'),
+        sovereignSsotRag: resolve(__dirname, 'projects/sovereign-ssot-rag.html'),
       },
     },
   },
