@@ -756,9 +756,9 @@ export const translations = {
     "ekyc.rag.tab_db": "3. Live MySQL DB Query",
     "ekyc.rag.tab_citations": "4. Citations & Escalation",
     "ekyc.rag.cap_kb": "<strong>FAISS Persistent Vector Knowledge Base:</strong> Builds 384-D Multilingual MiniLM embeddings into a persistent FAISS <code>IndexFlatIP</code> store fused with TF-IDF lexical vectors over PDF/Markdown POJK guides.",
-    "ekyc.rag.cap_chat": "<strong>Regulatory Compliance Chat:</strong> AI assistant grounded on the internal audit handbook & SOPs answering exact biometric thresholds (FaceNet L2 <= 0.85) without hallucination.",
+    "ekyc.rag.cap_chat": "<strong>Regulatory Compliance Chat:</strong> AI assistant grounded in verified OJK &amp; UU PDP articles (POJK No. 8/2023 Pasal 21, 22 &amp; 63; POJK 12/2017 jo. 23/2019 Pasal 17; UU PDP 27/2022 Pasal 4, 35 &amp; 43-44) alongside biometric thresholds (FaceNet L2 <= 0.85).",
     "ekyc.rag.cap_db": "<strong>Live MySQL Operational Queries:</strong> Instant SQL query execution aggregating daily approval rates (70.0%), verified transactions, and blocked fraud attempts.",
-    "ekyc.rag.cap_citations": "<strong>Transparent Source Citation & SOP Escalation:</strong> Automated audit trail mapping answers to exact PDF chapters and triggering standard fraud escalation protocols.",
+    "ekyc.rag.cap_citations": "<strong>Official Article Citations &amp; Audit Escalation:</strong> Automated citations mapping answers to exact OJK/UU PDP clauses (POJK 8/2023 Pasal 21 &amp; 63; POJK 11/2022 Pasal 54(2); UU PDP 27/2022) and handbook PDF chapters.",
 
     // --- ITB Healthcare Project Detail Page ---
     "itb.label": "Enterprise Freelance — Institut Teknologi Bandung",
@@ -1692,9 +1692,9 @@ export const translations = {
     "ekyc.rag.tab_db": "3. Query Database MySQL",
     "ekyc.rag.tab_citations": "4. Sitasi & Eskalasi",
     "ekyc.rag.cap_kb": "<strong>Knowledge Base Vector Persisten FAISS:</strong> Membangun embedding 384-D Multilingual MiniLM ke indeks persisten FAISS <code>IndexFlatIP</code> yang digabung vektor leksikal TF-IDF atas panduan POJK PDF & SOP Markdown.",
-    "ekyc.rag.cap_chat": "<strong>Tanya-Jawab Regulasi Ter-grounding:</strong> Menjawab pertanyaan auditor mengenai ambang batas jarak Euclidean FaceNet (InceptionResnetV1 <= 0.85) berdasarkan buku pedoman audit internal & SOP.",
+    "ekyc.rag.cap_chat": "<strong>Tanya-Jawab Regulasi Ter-grounding:</strong> Asisten kepatuhan yang merujuk pasal resmi OJK &amp; UU PDP (POJK No. 8/2023 Pasal 21, 22 &amp; 63; POJK 12/2017 jo. 23/2019 Pasal 17; UU PDP 27/2022 Pasal 4, 35 &amp; 43-44) serta ambang batas FaceNet (L2 <= 0.85).",
     "ekyc.rag.cap_db": "<strong>Query Analitik Database Real-Time:</strong> Mengagregasi data langsung dari tabel database MySQL (<code>ekyc_bank_db.audit_records</code>) untuk meringkas total pengajuan, approval rate (70.0%), dan percobaan penipuan hari ini.",
-    "ekyc.rag.cap_citations": "<strong>Rujukan Terverifikasi & Protokol Eskalasi:</strong> Setiap jawaban menyertakan rujukan bab regulasi yang transparan, nomor halaman PDF, serta alur eskalasi penipuan terstruktur.",
+    "ekyc.rag.cap_citations": "<strong>Sitasi Pasal Resmi &amp; Protokol Eskalasi:</strong> Setiap jawaban menyertakan sitasi Pasal &amp; Ayat resmi OJK/UU PDP (POJK 8/2023 Pasal 21 &amp; 63; POJK 11/2022 Pasal 54(2); UU PDP 27/2022), rujukan bab PDF, dan SOP eskalasi fraud.",
 
 
     "ekyc.forensic.kicker": "Dekomposisi Matematis",

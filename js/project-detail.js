@@ -775,9 +775,29 @@ function initEkycRagPlayground() {
         statusLabel: en ? 'ALLOWED — RESTRICTED_EXEC' : 'DIIZINKAN — RESTRICTED_EXEC',
         pillClass: 'rag-status-pill--allowed',
         answer: en
-          ? 'Under POJK-EXEC-004: (1) Any branch whose monthly SSOT KYC verification compliance drops below 85% triggers automatic new-credit disbursement suspension pending Remediation Audit. (2) Core e-KYC ledgers & vector stores must reside strictly inside domestic Tier-4 data centers (POJK No. 23/2019).'
-          : 'Berdasarkan POJK-EXEC-004: (1) Cabang dengan skor rekonsiliasi KYC SSOT bulanan di bawah 85% wajib dibekukan pencairan kredit barunya sampai Audit Remediasi selesai. (2) Ledger e-KYC & indeks vektor wajib berada di pusat data Tier-4 domestik Indonesia (POJK No. 23/2019).',
-        citations: ['POJK-EXEC-004 (RESTRICTED_EXEC)'],
+          ? 'Under POJK-EXEC-004: (1) Any branch whose monthly SSOT KYC verification compliance drops below 85% triggers automatic new-credit disbursement suspension pending Remediation Audit. (2) Core e-KYC ledgers & vector stores must reside strictly inside domestic Tier-4 data centers (POJK 8/2023 Pasal 63(1) 5-year retention & POJK 11/2022 Pasal 54(2) audit trail).'
+          : 'Berdasarkan POJK-EXEC-004: (1) Cabang dengan skor rekonsiliasi KYC SSOT bulanan di bawah 85% wajib dibekukan pencairan kredit barunya sampai Audit Remediasi selesai. (2) Ledger e-KYC & indeks vektor wajib berada di pusat data Tier-4 domestik Indonesia sesuai kewajiban retensi 5 tahun (POJK 8/2023 Pasal 63 ayat (1)) & jejak audit TI (POJK 11/2022 Pasal 54 ayat (2)).',
+        citations: ['POJK-EXEC-004 (RESTRICTED_EXEC)', 'POJK 8/2023 Pasal 63(1)', 'POJK 11/2022 Pasal 54(2)'],
+      };
+    }
+
+    const asksLegalClauses =
+      /\b(pasal|ayat|klausul|sitasi|uu ?pdp|27\/2022|8\/2023|11\/2022|29\/seojk|retensi|5 tahun|5-year|retention|audit trail|jejak audit|2 faktor|two-factor|2-factor|something you are|something you have|tatap muka|non-tatap muka|non-face-to-face)\b/.test(
+        q
+      ) && !/\b(facenet|ela|ltv|mediapipe|faiss|easyocr|ssot|97|80)\b/.test(q);
+    if (asksLegalClauses) {
+      return {
+        statusLabel: en ? 'ALLOWED — STATUTORY CLAUSE CITATION' : 'DIIZINKAN — SITASI PASAL RESMI',
+        pillClass: 'rag-status-pill--allowed',
+        answer: en
+          ? 'Official Regulatory Clauses indexed in the e-KYC RAG Knowledge Base: (1) Non-face-to-face e-KYC & 2-Factor Auth: POJK No. 8 Tahun 2023 Pasal 21 ayat (1), ayat (2) huruf c, & ayat (5) ("something you are" biometrics + "something you have" e-KTP/OTP) replacing historical POJK No. 12/POJK.01/2017 jo. POJK No. 23/POJK.01/2019 Pasal 17 ayat (2)-(3b); third-party outsourcing in Pasal 22. (2) Biometric Protection & Zero Retention: UU No. 27 Tahun 2022 (UU PDP) Pasal 4 ayat (2) huruf b (biometrics = specific personal data), Pasal 35 & 39 (Controller/Processor security), and Pasal 8, 43 & 44 (deletion/destruction). (3) Audit Trail & 5-Year Retention: POJK No. 11/POJK.03/2022 Pasal 54 ayat (2), SEOJK No. 29/SEOJK.03/2022, and POJK No. 8 Tahun 2023 Pasal 63 ayat (1).'
+          : 'Sitasi Klausul Pasal Resmi OJK & UU PDP yang terindeks pada RAG Knowledge Base: (1) Legalitas e-KYC Non-Tatap Muka & Wajib 2 Faktor Keaslian: POJK No. 8 Tahun 2023 Pasal 21 ayat (1), ayat (2) huruf c, & ayat (5) ("something you are" biometrik wajah + "something you have" e-KTP/OTP) yang menggantikan POJK No. 12/POJK.01/2017 jo. POJK No. 23/POJK.01/2019 Pasal 17 ayat (2)-(3b); ketentuan pihak ketiga pada Pasal 22. (2) Pelindungan Data Biometrik & Penghapusan: UU No. 27 Tahun 2022 (UU PDP) Pasal 4 ayat (2) huruf b (biometrik = Data Pribadi Spesifik), Pasal 35 & 39 (keamanan Pengendali/Prosesor), serta Pasal 8, 43 & 44 (hak & kewajiban penghapusan/pemusnahan). (3) Jejak Audit TI & Retensi 5 Tahun: POJK No. 11/POJK.03/2022 Pasal 54 ayat (2), SEOJK No. 29/SEOJK.03/2022, dan POJK No. 8 Tahun 2023 Pasal 63 ayat (1).',
+        citations: [
+          'POJK No. 8 Tahun 2023 Pasal 21, 22 & 63(1)',
+          'POJK 12/POJK.01/2017 jo. 23/POJK.01/2019 Pasal 17',
+          'POJK 11/POJK.03/2022 Pasal 54(2)',
+          'UU PDP 27/2022 Pasal 4(2)b, 8, 35, 39, 43-44',
+        ],
       };
     }
 
