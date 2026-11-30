@@ -568,6 +568,252 @@
         </div>
       </section>
 
+      <!-- 5.5. EMPIRICAL VALIDATION, STATISTICAL SIGNIFICANCE & ABLATION PROOF -->
+      <section class="project-section" id="bbca-validation">
+        <div class="project-section__header-group">
+          <span class="project-section__kicker" data-i18n="bbca.val.kicker">IEEE TSSA 2026 Camera-Ready Verification</span>
+          <h2 class="project-section__title">
+            <i data-lucide="shield-check"></i>
+            <span data-i18n="bbca.val.title">Empirical Validation, Statistical Significance &amp; Ablation Study</span>
+          </h2>
+          <p class="project-section__lead" data-i18n="bbca.val.lead">
+            Reproducible econometric evaluation across 5 independent random seeds, 300 human-annotated news headlines, Harvey–Leybourne–Newbold Diebold–Mariano significance testing, and sentiment sub-feature ablation:
+          </p>
+        </div>
+
+        <!-- Highlight Metrics Strip -->
+        <div class="ekyc-metrics-strip">
+          <div class="ekyc-metric-cell">
+            <div class="ekyc-metric-cell__val">1.50 &plusmn; 0.00%</div>
+            <div class="ekyc-metric-cell__label" data-i18n="bbca.val.m1_label">H+1 Hybrid MAPE (5 Seeds)</div>
+            <div class="ekyc-metric-cell__sub" data-i18n="bbca.val.m1_sub">26.1% relative reduction vs. 2.04% Baseline</div>
+          </div>
+          <div class="ekyc-metric-cell">
+            <div class="ekyc-metric-cell__val">92.06%</div>
+            <div class="ekyc-metric-cell__label" data-i18n="bbca.val.m2_label">Sentiment Test Accuracy</div>
+            <div class="ekyc-metric-cell__sub" data-i18n="bbca.val.m2_sub">1,776 chronological test headlines (F1: 91.3%–93.5%)</div>
+          </div>
+          <div class="ekyc-metric-cell">
+            <div class="ekyc-metric-cell__val">&kappa; = 0.7180</div>
+            <div class="ekyc-metric-cell__label" data-i18n="bbca.val.m3_label">Cohen's Kappa (N = 300)</div>
+            <div class="ekyc-metric-cell__sub" data-i18n="bbca.val.m3_sub">81.67% Human Agreement (245/300, Substantial)</div>
+          </div>
+          <div class="ekyc-metric-cell">
+            <div class="ekyc-metric-cell__val">p &lt; 0.001</div>
+            <div class="ekyc-metric-cell__label" data-i18n="bbca.val.m4_label">HLN Diebold–Mariano</div>
+            <div class="ekyc-metric-cell__sub" data-i18n="bbca.val.m4_sub">Significant across H+1 (6.78) to H+7 (3.83)</div>
+          </div>
+        </div>
+
+        <div class="governance-grid" style="margin-top: var(--space-xl);">
+          <!-- Card 1: 5-Seed Multi-Horizon Reproducibility -->
+          <div class="governance-card governance-card--full">
+            <div class="governance-card__header">
+              <div class="governance-card__title-group">
+                <div class="governance-card__icon"><i data-lucide="bar-chart-3"></i></div>
+                <h3 class="governance-card__title" data-i18n="bbca.val.c1_title">1. Multi-Horizon Performance Across 5 Independent Seeds ([42, 101, 777, 2024, 99])</h3>
+              </div>
+              <span class="governance-card__badge" data-i18n="bbca.val.c1_badge">Table III · TSSA 2026</span>
+            </div>
+            <div class="governance-table-wrap">
+              <table class="governance-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="bbca.val.col_horizon">Horizon</th>
+                    <th data-i18n="bbca.val.col_base_mape">Baseline MAPE</th>
+                    <th data-i18n="bbca.val.col_hyb_mape">Hybrid MAPE</th>
+                    <th data-i18n="bbca.val.col_rel_gain">Relative Gain</th>
+                    <th data-i18n="bbca.val.col_mae">MAE (Baseline &rarr; Hybrid)</th>
+                    <th data-i18n="bbca.val.col_rmse">RMSE (Baseline &rarr; Hybrid)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="nik-spec-code">H+1</span></td>
+                    <td>2.04 &plusmn; 0.12%</td>
+                    <td><strong>1.50 &plusmn; 0.00%</strong></td>
+                    <td><span class="governance-pill">26.1%</span></td>
+                    <td>Rp 147.0 &rarr; <strong>Rp 107.7</strong></td>
+                    <td>Rp 191.3 &rarr; <strong>Rp 145.6</strong></td>
+                  </tr>
+                  <tr>
+                    <td><span class="nik-spec-code">H+3</span></td>
+                    <td>2.98 &plusmn; 0.04%</td>
+                    <td><strong>2.45 &plusmn; 0.01%</strong></td>
+                    <td><span class="governance-pill">17.8%</span></td>
+                    <td>Rp 215.4 &rarr; <strong>Rp 175.4</strong></td>
+                    <td>Rp 277.3 &rarr; <strong>Rp 242.3</strong></td>
+                  </tr>
+                  <tr>
+                    <td><span class="nik-spec-code">H+5</span></td>
+                    <td>3.66 &plusmn; 0.11%</td>
+                    <td><strong>3.01 &plusmn; 0.01%</strong></td>
+                    <td><span class="governance-pill">17.8%</span></td>
+                    <td>Rp 265.7 &rarr; <strong>Rp 216.8</strong></td>
+                    <td>Rp 340.1 &rarr; <strong>Rp 302.6</strong></td>
+                  </tr>
+                  <tr>
+                    <td><span class="nik-spec-code">H+7</span></td>
+                    <td>4.35 &plusmn; 0.27%</td>
+                    <td><strong>3.58 &plusmn; 0.03%</strong></td>
+                    <td><span class="governance-pill">17.6%</span></td>
+                    <td>Rp 316.5 &rarr; <strong>Rp 258.7</strong></td>
+                    <td>Rp 393.9 &rarr; <strong>Rp 352.1</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Card 2: Diebold-Mariano HLN Significance Test -->
+          <div class="governance-card">
+            <div class="governance-card__header">
+              <div class="governance-card__title-group">
+                <div class="governance-card__icon"><i data-lucide="activity"></i></div>
+                <h3 class="governance-card__title" data-i18n="bbca.val.c2_title">2. HLN Diebold–Mariano Significance</h3>
+              </div>
+              <span class="governance-card__badge" data-i18n="bbca.val.c2_badge">Table IV · p &lt; 0.001</span>
+            </div>
+            <p style="font-size: var(--font-size-xs); color: var(--color-text-secondary); line-height: 1.5;" data-i18n="bbca.val.c2_desc">
+              Finite-sample Harvey–Leybourne–Newbold adjusted Diebold–Mariano test confirming Hybrid error reduction is statistically non-random across every forecasting horizon:
+            </p>
+            <div class="governance-table-wrap">
+              <table class="governance-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="bbca.val.col_horizon">Horizon</th>
+                    <th>N</th>
+                    <th>d&#772; (APE)</th>
+                    <th data-i18n="bbca.val.col_dm">DM (Ensemble)</th>
+                    <th data-i18n="bbca.val.col_pval">p-Value</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="nik-spec-code">H+1</span></td>
+                    <td>300</td>
+                    <td>0.50%</td>
+                    <td><strong>6.7763</strong></td>
+                    <td><span class="governance-pill">&lt; 0.001</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="nik-spec-code">H+3</span></td>
+                    <td>299</td>
+                    <td>0.52%</td>
+                    <td><strong>4.0807</strong></td>
+                    <td><span class="governance-pill">&lt; 0.001</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="nik-spec-code">H+5</span></td>
+                    <td>299</td>
+                    <td>0.63%</td>
+                    <td><strong>4.4585</strong></td>
+                    <td><span class="governance-pill">&lt; 0.001</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="nik-spec-code">H+7</span></td>
+                    <td>298</td>
+                    <td>0.74%</td>
+                    <td><strong>3.8348</strong></td>
+                    <td><span class="governance-pill">&lt; 0.001</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Card 3: Human Validation, Kappa & Production Reliability -->
+          <div class="governance-card">
+            <div class="governance-card__header">
+              <div class="governance-card__title-group">
+                <div class="governance-card__icon"><i data-lucide="check-square"></i></div>
+                <h3 class="governance-card__title" data-i18n="bbca.val.c3_title">3. Human Audit &amp; Production Safeguards</h3>
+              </div>
+              <span class="governance-card__badge" data-i18n="bbca.val.c3_badge">Table II · 5/5 Tests</span>
+            </div>
+            <div class="governance-list">
+              <div class="governance-list__item">
+                <i data-lucide="users"></i>
+                <span data-i18n-html="bbca.val.c3_i1"><strong>Human Inter-Annotator Audit (N = 300):</strong> Achieved <strong>81.67%</strong> raw agreement (245/300) and Cohen's Kappa <code>&kappa; = 0.7180</code> (Substantial Agreement, Landis &amp; Koch) across Positive/Neutral/Negative labels.</span>
+              </div>
+              <div class="governance-list__item">
+                <i data-lucide="calendar-clock"></i>
+                <span data-i18n-html="bbca.val.c3_i2"><strong>Temporal &amp; Calibration Hygiene:</strong> Strict 68/12/20 chronological split with weekend/holiday news aligned onto the next active IDX session and validation-only Ridge calibration (zero test leakage).</span>
+              </div>
+              <div class="governance-list__item">
+                <i data-lucide="database"></i>
+                <span data-i18n-html="bbca.val.c3_i3"><strong>MySQL + Auto SQLite Failover:</strong> Verified <code>1,560</code> clean OHLCV bars and <code>4,367</code> news headlines serving out-of-the-box with zero MySQL dependency via automatic SQLite bootstrap.</span>
+              </div>
+              <div class="governance-list__item">
+                <i data-lucide="terminal"></i>
+                <span data-i18n-html="bbca.val.c3_i4"><strong>Automated Test Verification:</strong> Passing <code>5/5</code> unit &amp; Flask integration tests covering feature alignment, Keras/TF-IDF inference shapes, HLN DM math, Cohen's Kappa, and REST API endpoints.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4: Sentiment Feature Ablation Study (H+1 & H+7) -->
+          <div class="governance-card governance-card--full">
+            <div class="governance-card__header">
+              <div class="governance-card__title-group">
+                <div class="governance-card__icon"><i data-lucide="git-compare"></i></div>
+                <h3 class="governance-card__title" data-i18n="bbca.val.c4_title">4. Sentiment Feature Ablation Study (H+1 &amp; H+7 Across 5 Seeds)</h3>
+              </div>
+              <span class="governance-card__badge" data-i18n="bbca.val.c4_badge">Feature Isolation</span>
+            </div>
+            <div class="governance-table-wrap">
+              <table class="governance-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="bbca.val.col_variant">Feature Variant</th>
+                    <th>H+1 MAPE (%)</th>
+                    <th>H+1 RMSE (IDR)</th>
+                    <th>H+7 MAPE (%)</th>
+                    <th>H+7 RMSE (IDR)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-i18n="bbca.val.v0">Baseline (Market-Only, 13 Features)</td>
+                    <td>2.04% &plusmn; 0.12%</td>
+                    <td>191.3 &plusmn; 7.5</td>
+                    <td>4.17% &plusmn; 0.19%</td>
+                    <td>391.4 &plusmn; 6.9</td>
+                  </tr>
+                  <tr>
+                    <td data-i18n="bbca.val.v1">Variant 1 (Sentiment Score Only)</td>
+                    <td>1.51% &plusmn; 0.01%</td>
+                    <td>146.1 &plusmn; 0.4</td>
+                    <td>3.59% &plusmn; 0.07%</td>
+                    <td>352.4 &plusmn; 4.2</td>
+                  </tr>
+                  <tr>
+                    <td data-i18n="bbca.val.v2">Variant 2 (News Volume &amp; Burst Only)</td>
+                    <td>1.51% &plusmn; 0.01%</td>
+                    <td>146.8 &plusmn; 0.2</td>
+                    <td>3.62% &plusmn; 0.01%</td>
+                    <td>355.0 &plusmn; 1.7</td>
+                  </tr>
+                  <tr>
+                    <td data-i18n="bbca.val.v3">Variant 3 (Pos/Neg Proportion Only)</td>
+                    <td>1.50% &plusmn; 0.01%</td>
+                    <td>145.6 &plusmn; 0.4</td>
+                    <td>3.60% &plusmn; 0.01%</td>
+                    <td>353.9 &plusmn; 0.7</td>
+                  </tr>
+                  <tr>
+                    <td><strong data-i18n="bbca.val.v4">Full Hybrid (All 9 Sentiment Features)</strong></td>
+                    <td><strong>1.50% &plusmn; 0.00%</strong></td>
+                    <td><strong>145.5 &plusmn; 0.1</strong></td>
+                    <td><strong>3.55% &plusmn; 0.02%</strong></td>
+                    <td><strong>350.0 &plusmn; 1.9</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- 6. RESULTS & IMPACT -->
       <section class="project-section">
         <div class="project-section__header-group">
@@ -598,9 +844,9 @@
               <i data-lucide="check-circle-2"></i>
               <span data-i18n="bbca.res.pill2">Contextual Modeling</span>
             </div>
-            <h3 class="result-metric-card__title" data-i18n="bbca.res.r2_title">Hybrid Sentiment & Price Features</h3>
+            <h3 class="result-metric-card__title" data-i18n="bbca.res.r2_title">1.50% H+1 MAPE &amp; 92.06% NLP Accuracy</h3>
             <p class="result-metric-card__desc" data-i18n="bbca.res.r2_desc">
-              Integrated quantitative price sequences with qualitative TF-IDF sentiment scores into unified input vectors for deep learning time-series modeling.
+              Cut H+1 forecasting error by 26.1% across 5 independent runs (1.50% vs 2.04% Baseline) paired with TF-IDF + Logistic Regression sentiment classification (Kappa 0.7180 on N=300 human audit).
             </p>
           </div>
 
@@ -609,9 +855,9 @@
               <i data-lucide="check-circle-2"></i>
               <span data-i18n="bbca.res.pill3">Forecasting Versatility</span>
             </div>
-            <h3 class="result-metric-card__title" data-i18n="bbca.res.r3_title">Multi-Horizon Projections</h3>
+            <h3 class="result-metric-card__title" data-i18n="bbca.res.r3_title">Statistically Verified Multi-Horizon Gains</h3>
             <p class="result-metric-card__desc" data-i18n="bbca.res.r3_desc">
-              Enabled multi-step forward price projections (H+1, H+3, H+5, H+7), giving greater analytical flexibility compared to single-day next-step models.
+              Proven significant across H+1, H+3, H+5, and H+7 via HLN Diebold–Mariano tests (p &lt; 0.001) and feature ablation isolating sentiment score, volume burst, and ratio impact.
             </p>
           </div>
 
