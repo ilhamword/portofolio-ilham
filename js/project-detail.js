@@ -800,14 +800,14 @@ function initEkycRagPlayground() {
         statusLabel: en ? 'ALLOWED — CONFIDENTIAL_COMPLIANCE' : 'DIIZINKAN — CONFIDENTIAL_COMPLIANCE',
         pillClass: 'rag-status-pill--allowed',
         answer: en
-          ? 'Aligned Core e-KYC & Audit Policy Thresholds: (1) FaceNet InceptionResnetV1 (512-D): primary hard-pass limit L2 <= 0.85 & Cosine >= 0.60 (with stricter L2 > 0.62 flagged for Manual Review); (2) Active Liveness texture Laplacian Variance >= 30.0 (below 25.0 = screen/print spoof); (3) Photoshop / JPEG ELA Forensics: authentic std <= 12.0 (std > 12.0, max > 220, or normalized ELA > 0.35 -> REJECTED Tampered); (4) Credit LTV > 95% escalates to Credit Risk Committee.'
-          : 'Ambang Batas Terpadu e-KYC & Audit POJK-FRD-003: (1) FaceNet InceptionResnetV1 (512-D): batas keras lolos L2 <= 0.85 & Cosine >= 0.60 (plus zona L2 > 0.62 masuk Review Manual ketat); (2) Tekstur Active Liveness Laplacian >= 30.0 (< 25.0 terdeteksi layar/cetak); (3) SOP Photoshop / JPEG ELA: asli std <= 12.0 (std > 12.0, max > 220, atau indeks ELA > 0.35 -> REJECTED Tampered); (4) Rasio LTV kredit > 95% eskalasi ke Komite Risiko.',
+          ? 'Aligned Core e-KYC & Audit Policy Thresholds: (1) FaceNet InceptionResnetV1 (512-D): primary hard-pass limit L2 <= 0.85 & Cosine >= 0.60 (with stricter L2 > 0.62 flagged for Manual Review); (2) Active Liveness 3-Stage MediaPipe 478-Landmark EAR/MAR & Blendshapes + Laplacian Variance >= 30.0 (below 25.0 = screen/print spoof); (3) Photoshop / JPEG ELA Forensics: authentic std <= 12.0 (std > 12.0, max > 220, or normalized ELA > 0.35 -> REJECTED Tampered); (4) Credit LTV > 95% escalates to Credit Risk Committee.'
+          : 'Ambang Batas Terpadu e-KYC & Audit POJK-FRD-003: (1) FaceNet InceptionResnetV1 (512-D): batas keras lolos L2 <= 0.85 & Cosine >= 0.60 (plus zona L2 > 0.62 masuk Review Manual ketat); (2) Active Liveness 3-Tahap MediaPipe 478-Landmark EAR/MAR & Blendshapes + Laplacian >= 30.0 (< 25.0 terdeteksi layar/cetak); (3) SOP Photoshop / JPEG ELA: asli std <= 12.0 (std > 12.0, max > 220, atau indeks ELA > 0.35 -> REJECTED Tampered); (4) Rasio LTV kredit > 95% eskalasi ke Komite Risiko.',
         citations: ['POJK-FRD-003 (CONFIDENTIAL_COMPLIANCE)', 'BUKU_PANDUAN_AUDIT_EKYC_DAN_REGULASI_OJK_2026.pdf'],
       };
     }
 
     const asksOcrOrHybrid =
-      /\b(easyocr|craft|crnn|bilstm|ocr|pytorch|cuda|clahe|warp|gemini|openai|mysql|ekyc_bank_db|failover|statistik|hari ini|approval rate|10 transaksi)\b/.test(
+      /\b(easyocr|craft|crnn|bilstm|ocr|pytorch|cuda|clahe|warp|faiss|minilm|vector|mediapipe|ear|mar|blendshape|kemendagri|dukcapil|514|7285|7\.285|gemini|openai|mysql|ekyc_bank_db|failover|statistik|hari ini|approval rate|10 transaksi)\b/.test(
         q
       );
     if (asksOcrOrHybrid) {
@@ -823,14 +823,14 @@ function initEkycRagPlayground() {
         statusLabel: en ? 'ALLOWED — ARCHITECTURE SPEC' : 'DIIZINKAN — SPESIFIKASI ARSITEKTUR',
         pillClass: 'rag-status-pill--allowed',
         answer: en
-          ? `Core Verification Pipeline runs on-premise EasyOCR (CRAFT + CRNN BiLSTM) on PyTorch CUDA + OpenCV CLAHE/4-point warp + multi-frame anti-clone active liveness + Dukcapil region checks (zero cloud KTP upload). Compliance Copilot uses TF-IDF Cosine Vector Retrieval with strict PII isolation (customer lookups stay 100% local; Gemini 1.5 Flash sees only policy chunks & anonymous totals; webhooks send masked+SHA-256 NIK with HMAC-SHA256 signatures).${statsNote}`
-          : `Pipeline Utama KTP memakai EasyOCR lokal (CRAFT + CRNN BiLSTM) di PyTorch CUDA + OpenCV CLAHE/4-point warp + validasi liveness multi-frame anti-kloning + pengecekan wilayah Dukcapil. Modul AI Compliance Copilot memakai Vector Cosine Retrieval (TF-IDF) dengan isolasi PII ketat (lookup nasabah tetap 100% lokal; Gemini 1.5 Flash hanya menerima teks SOP & statistik agregat; webhook hanya mengirim NIK tersensor + SHA-256 bertanda tangan HMAC-SHA256).${statsNote}`,
+          ? `Core Verification Pipeline runs on-premise EasyOCR (CRAFT + CRNN BiLSTM) on PyTorch CUDA + OpenCV CLAHE/4-point warp + 3-stage MediaPipe 478-landmark EAR/MAR & Blendshape liveness + full Kemendagri cross-validation (38 provinces, 514 regencies/cities, 7,285 districts) with zero cloud KTP upload. Compliance Copilot uses a persistent FAISS IndexFlatIP store (384-D Multilingual MiniLM CUDA) fused with TF-IDF Hybrid Retrieval and strict PII isolation (customer lookups stay 100% local; Gemini 1.5 Flash sees only policy chunks & anonymous totals; webhooks send masked+SHA-256 NIK with HMAC-SHA256 signatures).${statsNote}`
+          : `Pipeline Utama KTP memakai EasyOCR lokal (CRAFT + CRNN BiLSTM) di PyTorch CUDA + OpenCV CLAHE/4-point warp + validasi active liveness 3-tahap MediaPipe 478-landmark EAR/MAR & Blendshapes + cek wilayah Kemendagri penuh (38 provinsi, 514 kab/kota, 7.285 kecamatan). AI Compliance Copilot memakai Vector DB persisten FAISS IndexFlatIP (384-D Multilingual MiniLM CUDA) + TF-IDF Hybrid Retrieval dengan isolasi PII ketat (lookup nasabah 100% lokal; Gemini 1.5 Flash hanya menerima teks SOP & statistik agregat; webhook mengirim NIK tersensor + SHA-256 bertanda tangan HMAC-SHA256).${statsNote}`,
         citations: ['POJK-PRIV-002 (PUBLIC_INTERNAL)', 'BUKU_PANDUAN_AUDIT_EKYC_DAN_REGULASI_OJK_2026.pdf'],
       };
     }
 
     const asksSsot =
-      /\b(ssot|97|80|82\.47|duplikat|deduplikasi|duplicate|dedup|rapidfuzz|karantina|quarantine|pydantic|validasi|kualitas|quality|csv|excel|json|16[- ]?digit|iso[- ]?8601|ekyc|kyc|ojk|pojk|pipeline|berapa data|berapa baris|total data|ada error|data error|ditolak|error|anomali|sumber)\b/.test(
+      /\b(ssot|97|80|82\.47|9\s+(?:rows|baris|data)|rejected|reject|rows|duplikat|deduplikasi|duplicate|dedup|rapidfuzz|karantina|quarantine|pydantic|validasi|kualitas|quality|csv|excel|json|16[- ]?digit|iso[- ]?8601|ekyc|kyc|ojk|pojk|pipeline|berapa data|berapa baris|total data|ada error|data error|ditolak|error|anomali|sumber)\b/.test(
         q
       );
     if (asksSsot) {

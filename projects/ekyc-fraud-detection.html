@@ -79,7 +79,7 @@
           </span>
           <h1 class="project-detail__title" data-i18n="ekyc.title">e-KYC KTP Extraction & Forensic Anti-Fraud Platform</h1>
           <p class="project-detail__summary" data-i18n="ekyc.summary">
-            A local GPU-accelerated (PyTorch CUDA) banking identity verification engine combining OpenCV + EasyOCR (CRAFT + CRNN), Dukcapil mathematical NIK decomposition, FaceNet 512-D biometrics, 3-stage active liveness, Error Level Analysis (ELA), and a decoupled Hybrid POJK Compliance RAG Copilot.
+            A local GPU-accelerated (PyTorch CUDA) banking identity verification engine combining OpenCV + EasyOCR (CRAFT + CRNN), MediaPipe 478-landmark EAR/MAR liveness, full 514-regency / 7,285-district Kemendagri NIK forensics, FaceNet 512-D biometrics, Error Level Analysis (ELA), and a persistent FAISS 384-D Hybrid POJK RAG Copilot.
           </p>
           <div class="project-detail__meta">
             <div class="project-detail__meta-item">
@@ -304,7 +304,7 @@
             </div>
             <div class="contribution-card__tasks">
               <div class="contribution-card__task">
-                <span data-i18n="ekyc.contrib.t1_d1">Built 3-stage interactive challenge-response (Neutral, Blink, Mouth Open) paired with FaceNet InceptionResnetV1 (512-D) biometrics</span>
+                <span data-i18n="ekyc.contrib.t1_d1">Built 3-stage MediaPipe 478-landmark EAR/MAR &amp; Blendshape liveness verification paired with FaceNet InceptionResnetV1 (512-D) biometrics</span>
               </div>
               <div class="contribution-card__task">
                 <span data-i18n="ekyc.contrib.t1_d2">Implemented Error Level Analysis (ELA) JPEG compression forensics (std &lt;= 12.0) to detect Photoshop edits and replay spoofs</span>
@@ -343,7 +343,7 @@
                 <span data-i18n="ekyc.contrib.t3_d1">Built GPU-accelerated EasyOCR (CRAFT text detection + CRNN/BiLSTM) extracting 10 mandatory KTP fields strictly on-premise</span>
               </div>
               <div class="contribution-card__task">
-                <span data-i18n="ekyc.contrib.t3_d2">Designed decoupled Hybrid Compliance RAG (Gemini 1.5 Flash + zero-key Local Semantic Engine fallback) grounded in POJK PDFs &amp; MySQL</span>
+                <span data-i18n="ekyc.contrib.t3_d2">Built persistent FAISS IndexFlatIP (384-D Multilingual MiniLM CUDA) + TF-IDF Hybrid Compliance RAG (Gemini 1.5 Flash / local fallback) isolated from customer PII</span>
               </div>
             </div>
           </div>
@@ -358,7 +358,7 @@
             </div>
             <div class="contribution-card__tasks">
               <div class="contribution-card__task">
-                <span data-i18n="ekyc.contrib.t4_d1">Built Dukcapil mathematical NIK decomposer validating province, regency, district codes and birthday consistency (+40 female offset)</span>
+                <span data-i18n="ekyc.contrib.t4_d1">Built Dukcapil mathematical NIK decomposer cross-validating all 38 provinces, 514 regencies, 7,285 districts &amp; birthdates (+40 female offset)</span>
               </div>
               <div class="contribution-card__task">
                 <span data-i18n="ekyc.contrib.t4_d2">Designed FastAPI async backend with MySQL + SQLite automatic failover, ReportLab PDF certificates, and HMAC webhooks</span>
@@ -399,7 +399,7 @@
             />
           </div>
           <div style="padding: 10px 14px; background: var(--color-surface); border-top: 1px solid var(--color-border); font-size: 0.8rem; color: var(--color-text-secondary); line-height: 1.45;" data-i18n-html="ekyc.arch.caption">
-            <strong>High-Resolution System Architecture:</strong> 5-Tier on-premise pipeline mapping WebRTC liveness capture, OpenCV 4-point warp, EasyOCR CUDA (CRAFT + CRNN) local extraction, Dukcapil + FaceNet 512-D + ELA forensics, and FastAPI/MySQL (+ SQLite failover) with Hybrid RAG.
+            <strong>High-Resolution System Architecture:</strong> 5-Tier on-premise pipeline mapping MediaPipe 478-landmark EAR/MAR liveness, OpenCV 4-point warp, EasyOCR CUDA local extraction, full Kemendagri (7,285 kec) + FaceNet 512-D + ELA forensics, and FastAPI/MySQL (+ SQLite) with FAISS 384-D Hybrid RAG.
           </div>
         </div>
 
@@ -412,8 +412,8 @@
                 <i data-lucide="scan-face"></i>
               </div>
               <span class="workflow-stage__name" data-i18n="ekyc.arch.t1_title">Active Liveness Detection</span>
-              <span class="workflow-stage__desc" data-i18n="ekyc.arch.t1_desc">3-stage OpenCV + Canvas motion challenge verified against frame-cloning, Laplacian texture checks, and YCrCb skin analysis.</span>
-              <span class="workflow-stage__badge">3-Stage Liveness + ELA</span>
+              <span class="workflow-stage__desc" data-i18n="ekyc.arch.t1_desc">3-stage MediaPipe 478-landmark EAR/MAR &amp; Blendshape check, Laplacian texture test, and JPEG ELA splice detection.</span>
+              <span class="workflow-stage__badge">MediaPipe 478-LM + ELA</span>
             </div>
 
             <div class="workflow-stage">
@@ -442,8 +442,8 @@
                 <i data-lucide="shield-check"></i>
               </div>
               <span class="workflow-stage__name" data-i18n="ekyc.arch.t4_title">Mathematical Forensic &amp; FaceNet 512-D</span>
-              <span class="workflow-stage__desc" data-i18n="ekyc.arch.t4_desc">Deconstructs NIK digits 7-12 (+40 female offset), validates Kemendagri hierarchy, and computes InceptionResnetV1 512-D L2 distance.</span>
-              <span class="workflow-stage__badge">Dukcapil Math + FaceNet 512-D</span>
+              <span class="workflow-stage__desc" data-i18n="ekyc.arch.t4_desc">Validates NIK digits 7-12 (+40 female offset), full 38-prov / 514-regency / 7,285-district Kemendagri master, and 512-D FaceNet L2 distance.</span>
+              <span class="workflow-stage__badge">Kemendagri Full + FaceNet 512-D</span>
             </div>
 
             <div class="workflow-stage workflow-stage--highlight">
@@ -451,9 +451,9 @@
               <div class="workflow-stage__icon">
                 <i data-lucide="send"></i>
               </div>
-              <span class="workflow-stage__name" data-i18n="ekyc.arch.t5_title">Enterprise Core, DB &amp; Hybrid RAG</span>
-              <span class="workflow-stage__desc" data-i18n="ekyc.arch.t5_desc">FastAPI async core persists to MySQL (with SQLite automatic failover), stamps PDF certificates, fires webhooks, and powers Hybrid POJK RAG.</span>
-              <span class="workflow-stage__badge">FastAPI + MySQL/SQLite + RAG</span>
+              <span class="workflow-stage__name" data-i18n="ekyc.arch.t5_title">Enterprise Core, DB &amp; FAISS RAG</span>
+              <span class="workflow-stage__desc" data-i18n="ekyc.arch.t5_desc">FastAPI async core persists to MySQL/SQLite, sends HMAC-SHA256 webhooks (masked + SHA-256 NIK), and powers persistent FAISS 384-D RAG.</span>
+              <span class="workflow-stage__badge">FastAPI + FAISS 384-D + HMAC</span>
             </div>
           </div>
         </div>
@@ -476,7 +476,7 @@
                     data-src="/projects/ekyc/ekyc-selfie-guide.png"
                     data-badge="1. Panduan Selfie &amp; Liveness"
                     data-caption-key="ekyc.pipe.cap_selfie"
-                    data-tags="3-Stage Motion Capture, Oval Guide, Anti-Clone Check"
+                    data-tags="MediaPipe 478-LM EAR/MAR, Oval Guide, Anti-Clone Check"
                     data-i18n="ekyc.pipe.tab_selfie">
                     1. Selfie &amp; Liveness Guide
                   </button>
@@ -547,7 +547,7 @@
                     <strong>Live Selfie Capture Guide:</strong> Real-time browser guidance circle ensuring optimal facial alignment and natural ambient lighting before initiating active liveness tests.
                   </div>
                   <div style="display: flex; gap: 6px; flex-wrap: wrap;" id="ekycPipeTags">
-                    <span class="tag tag--accent" style="font-size: 0.68rem; padding: 2px 8px;">3-Stage Motion Capture</span>
+                    <span class="tag tag--accent" style="font-size: 0.68rem; padding: 2px 8px;">MediaPipe 478-LM EAR/MAR</span>
                     <span class="tag" style="font-size: 0.68rem; padding: 2px 8px;">Oval Guide</span>
                     <span class="tag" style="font-size: 0.68rem; padding: 2px 8px;">Anti-Clone Check</span>
                   </div>
@@ -690,7 +690,7 @@
           <span class="project-section__kicker" data-i18n="ekyc.rag.kicker">AI Copilot &amp; Regulation Grounding</span>
           <h2 class="project-section__title">
             <i data-lucide="bot"></i>
-            <span data-i18n="ekyc.rag.title">AI Compliance Copilot &amp; Semantic RAG Engine</span>
+            <span data-i18n="ekyc.rag.title">AI Compliance Copilot &amp; FAISS Vector RAG</span>
           </h2>
           <p class="project-section__lead" data-i18n="ekyc.rag.lead">
             An intelligent Retrieval-Augmented Generation (RAG) assistant grounded in statutory POJK banking regulations, internal fraud SOPs, and live MySQL audit records to provide zero-hallucination compliance verification.
@@ -715,7 +715,7 @@
                     data-src="/projects/ekyc/ekyc-rag-knowledge-base.png"
                     data-badge="1. Knowledge Base PDF"
                     data-caption-key="ekyc.rag.cap_kb"
-                    data-tags="Semantic RAG, PDF Chunking, POJK Grounding"
+                    data-tags="FAISS 384-D + TF-IDF, PDF Chunking, POJK Grounding"
                     data-i18n="ekyc.rag.tab_kb">
                     1. PDF Knowledge Base
                   </button>
@@ -765,10 +765,10 @@
                 </div>
                 <div class="pipe-showcase-right">
                   <div id="ekycRagCaption" class="pipe-step-card" data-i18n-html="ekyc.rag.cap_kb">
-                    <strong>RAG Knowledge Base Ingestion:</strong> TF-IDF cosine vector indexing (Word 1-2gram &amp; Char 3-5gram) over the audit handbook PDF (aligned with POJK No. 12/2017, 23/2019 &amp; UU PDP 27/2022) and fraud SOP Markdown files.
+                    <strong>FAISS Persistent Vector Knowledge Base:</strong> Builds 384-D Multilingual MiniLM embeddings into a persistent FAISS <code>IndexFlatIP</code> store fused with TF-IDF lexical vectors over PDF/Markdown POJK guides.
                   </div>
                   <div style="display: flex; gap: 6px; flex-wrap: wrap;" id="ekycRagTags">
-                    <span class="tag tag--accent" style="font-size: 0.68rem; padding: 2px 8px;">Semantic RAG</span>
+                    <span class="tag tag--accent" style="font-size: 0.68rem; padding: 2px 8px;">FAISS 384-D + TF-IDF</span>
                     <span class="tag" style="font-size: 0.68rem; padding: 2px 8px;">PDF Chunking</span>
                     <span class="tag" style="font-size: 0.68rem; padding: 2px 8px;">POJK Grounding</span>
                   </div>
@@ -809,7 +809,7 @@
               </div>
               <div class="governance-list__item">
                 <i data-lucide="check-circle-2"></i>
-                <span data-i18n-html="ekyc.gov.v2"><strong>Dukcapil Cross-Validation &amp; Deduplication:</strong> Decomposes birth digits (checking <code>DD + 40</code> offset for females), verifies 6-digit Kemendagri region prefixes, and flags duplicate NIK submissions across session attempts.</span>
+                <span data-i18n-html="ekyc.gov.v2"><strong>Full National Kemendagri Verification (38/514/7,285):</strong> Decomposes birth digits (<code>DD + 40</code> offset for females), enforces region match against all 38 provinces, 514 regencies/cities, and 7,285 districts, and flags duplicates.</span>
               </div>
               <div class="governance-list__item">
                 <i data-lucide="check-circle-2"></i>
@@ -972,12 +972,15 @@
         <div class="project-tech">
           <span class="tag tag--accent">Python 3.10+</span>
           <span class="tag tag--accent">PyTorch (CUDA)</span>
+          <span class="tag tag--accent">FAISS Vector DB (384-D)</span>
           <span class="tag tag--accent">EasyOCR (CRAFT + CRNN)</span>
           <span class="tag tag--accent">FastAPI (Async)</span>
+          <span class="tag">MediaPipe FaceLandmarker (EAR/MAR)</span>
           <span class="tag">FaceNet (512-D InceptionResnetV1)</span>
           <span class="tag">OpenCV &amp; CLAHE</span>
           <span class="tag">Error Level Analysis (ELA)</span>
-          <span class="tag">Hybrid RAG (Gemini 1.5 Flash + Local Fallback)</span>
+          <span class="tag">SentenceTransformers + TF-IDF</span>
+          <span class="tag">Kemendagri 38/514/7,285 Dataset</span>
           <span class="tag">MySQL 3NF + SQLite Failover</span>
           <span class="tag">Pydantic V2 &amp; RapidFuzz</span>
           <span class="tag">HMAC-SHA256 Webhooks</span>
