@@ -805,6 +805,74 @@
         </div>
       </section>
 
+      <!-- 7.8. OPEN-SOURCE COMPLIANCE RECONCILIATION & PYTEST SANDBOX -->
+      <section class="project-section">
+        <div class="project-section__header-group">
+          <span class="project-section__kicker" data-i18n="ekyc.sandbox.kicker">Auditable Open-Source Companion</span>
+          <h2 class="project-section__title">
+            <i data-lucide="file-check-2"></i>
+            <span data-i18n="ekyc.sandbox.title">Multi-Format Compliance Reconciliation &amp; Automated Pytest Proofs</span>
+          </h2>
+          <p class="project-section__lead" data-i18n="ekyc.sandbox.lead">
+            Because institutional banking codebases are confidential, this project is paired with a 100% synthetic open-source verification repository demonstrating CSV/Excel/JSON reconciliation, RapidFuzz deduplication, quarantine logging, PII masking, RBAC, and offline POJK RAG verified by 9/9 passing pytest assertions.
+          </p>
+        </div>
+
+        <!-- Sandbox CTA Bar -->
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); margin-bottom: var(--space-xl);">
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+            <span class="governance-pill" data-i18n="ekyc.sandbox.badge1">9 / 9 Pytest Passing</span>
+            <span class="governance-pill" data-i18n="ekyc.sandbox.badge2">80 / 97 Valid SSOT (82.47%)</span>
+            <span class="governance-pill governance-pill--strict" data-i18n="ekyc.sandbox.badge3">100% Synthetic Safe Data</span>
+          </div>
+          <a href="https://github.com/ilhamword?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn--primary" style="padding: 8px 16px; font-size: 0.84rem;">
+            <i data-lucide="github" style="width:16px;height:16px;"></i>
+            <span data-i18n="ekyc.sandbox.btn_github">Inspect Source, Data Dictionary &amp; Tests on GitHub</span>
+          </a>
+        </div>
+
+        <!-- 2 BBCA-style Clean Technical Visuals -->
+        <div class="governance-grid">
+          <div class="preview-window">
+            <div class="preview-window__bar">
+              <div class="preview-window__dots"><span></span><span></span><span></span></div>
+              <span class="preview-window__title">e-KYC Validation &amp; Offline POJK RAG Architecture</span>
+              <span class="preview-window__badge">Monochrome Tech Spec</span>
+            </div>
+            <div class="preview-window__body" style="padding: 8px; background: #FFFFFF;">
+              <img
+                src="/projects/ekyc/ekyc-ssot-architecture.png"
+                alt="e-KYC Validation, Reconciliation and Offline Sovereign RAG Architecture"
+                style="width: 100%; height: auto; display: block;"
+                loading="lazy"
+              />
+            </div>
+            <div style="padding: 10px 14px; font-size: 0.78rem; color: var(--color-text-secondary); line-height: 1.45; border-top: 1px solid var(--color-border); background: #F8FAFC;" data-i18n-html="ekyc.sandbox.cap_arch">
+              <strong>Arsitektur Terbuka Pendamping:</strong> Unifikasi CSV + Excel + JSON &rarr; Deduplikasi 2-tahap + Pydantic V2 &rarr; Gudang SQLite + Karantina Error &rarr; Gerbang RBAC (<code>CS_BRANCH</code>, <code>COMPLIANCE_ANALYST</code>, <code>RISK_DIRECTOR</code>) &rarr; Sovereign POJK RAG offline.
+            </div>
+          </div>
+
+          <div class="preview-window">
+            <div class="preview-window__bar">
+              <div class="preview-window__dots"><span></span><span></span><span></span></div>
+              <span class="preview-window__title">AUDIT_REPORT.md :: Quality Reconciliation Chart</span>
+              <span class="preview-window__badge">80 Valid / 97 Raw</span>
+            </div>
+            <div class="preview-window__body" style="padding: 8px; background: #FFFFFF;">
+              <img
+                src="/projects/ekyc/ekyc-data-quality-audit.png"
+                alt="e-KYC Multi-Format Data Quality Reconciliation Audit Chart"
+                style="width: 100%; height: auto; display: block;"
+                loading="lazy"
+              />
+            </div>
+            <div style="padding: 10px 14px; font-size: 0.78rem; color: var(--color-text-secondary); line-height: 1.45; border-top: 1px solid var(--color-border); background: #F8FAFC;" data-i18n-html="ekyc.sandbox.cap_chart">
+              <strong>Bukti Kualitas Terukur:</strong> Dari 97 baris mentah lintas CSV (45), Excel (29), dan JSON (23), sebanyak <strong>80 baris valid</strong> lolos SSOT, <strong>8 duplikat</strong> dibersihkan, dan <strong>9 anomali skema/foreign-key</strong> tercatat di <code>quarantine_errors.csv</code>.
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- 8. COMPLETE TECH STACK -->
       <section class="project-section">
         <div class="project-section__header-group">
