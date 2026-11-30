@@ -1381,20 +1381,21 @@
 
 .rag-guide-banner {
   padding: 10px 16px;
-  background: #EFF6FF;
-  border-bottom: 1px solid #DBEAFE;
+  background: #F4F7F5;
+  border-bottom: 1px solid var(--color-border);
   font-size: 0.78rem;
   line-height: 1.5;
-  color: #1E3A8A;
+  color: var(--color-text);
 }
 
 .rag-guide-banner code {
   background: #FFFFFF;
-  border: 1px solid #BFDBFE;
+  border: 1px solid var(--color-border);
   padding: 1px 5px;
   border-radius: 4px;
   font-size: 0.74rem;
-  color: #1E40AF;
+  color: var(--color-accent);
+  font-weight: 600;
 }
 
 .rag-chips-heading {
@@ -1601,5 +1602,142 @@
 
   .results-grid {
     grid-template-columns: 1fr;
+  }
+
+  .ekyc-metrics-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .ekyc-metric-cell + .ekyc-metric-cell {
+    border-left: none;
+    border-top: 1px solid var(--color-border);
+  }
+}
+
+/* ==========================================================================
+   10.7. EDITORIAL NIK SPECIFICATION & METRICS STRIP (PORTFOLIO CONSISTENT)
+   ========================================================================== */
+.nik-spec-panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin: var(--space-xl) 0;
+}
+
+.nik-spec-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.nik-segments-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 8px;
+  padding: var(--space-lg) var(--space-md);
+  background: #FAFAF9;
+  border-bottom: 1px solid var(--color-border);
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+}
+
+.nik-seg {
+  min-width: 72px;
+  padding: 8px 12px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  text-align: center;
+}
+
+.nik-seg--accent {
+  border-color: var(--color-accent);
+  background: #F4F7F5;
+}
+
+.nik-seg__digits {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-text);
+}
+
+.nik-seg--accent .nik-seg__digits {
+  color: var(--color-accent);
+}
+
+.nik-seg__label {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--font-family);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.nik-spec-code {
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  white-space: nowrap;
+}
+
+.ekyc-metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: var(--space-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.ekyc-metric-cell {
+  padding: var(--space-lg) var(--space-md);
+  text-align: center;
+}
+
+.ekyc-metric-cell + .ekyc-metric-cell {
+  border-left: 1px solid var(--color-border);
+}
+
+.ekyc-metric-cell__val {
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-accent);
+  line-height: 1.15;
+}
+
+.ekyc-metric-cell__label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-top: 6px;
+}
+
+.ekyc-metric-cell__sub {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  margin-top: 3px;
+  line-height: 1.4;
+}
+
+@media (max-width: 1023px) and (min-width: 768px) {
+  .ekyc-metrics-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ekyc-metric-cell:nth-child(3) {
+    border-left: none;
+  }
+
+  .ekyc-metric-cell:nth-child(n+3) {
+    border-top: 1px solid var(--color-border);
   }
 }
