@@ -947,6 +947,15 @@ export const translations = {
     "ekyc.sandbox.btn_github": "Inspect Source, Data Dictionary & Tests on GitHub",
     "ekyc.sandbox.cap_arch": "<strong>Companion Open Architecture:</strong> CSV + Excel + JSON ingestion &rarr; 2-stage dedup + Pydantic V2 &rarr; SQLite SSOT + Quarantine log &rarr; RBAC gate (<code>CS_BRANCH</code>, <code>COMPLIANCE_ANALYST</code>, <code>RISK_DIRECTOR</code>) &rarr; Offline Sovereign POJK RAG.",
     "ekyc.sandbox.cap_chart": "<strong>Auditable Quality Proof:</strong> Out of 97 raw rows across CSV (45), Excel (29), and JSON (23), <strong>80 valid rows</strong> committed to SSOT, <strong>8 duplicates</strong> purged, and <strong>9 schema/foreign-key anomalies</strong> tracked in <code>quarantine_errors.csv</code>.",
+    "ekyc.chat.title": "Interactive Sovereign Compliance RAG Demo",
+    "ekyc.chat.role_label": "Active Role:",
+    "ekyc.chat.welcome": "<strong>Compliance Copilot Demo Ready:</strong> Pick an active RBAC role above, then click any quick test button below or type your own compliance / POJK question. Try switching between <code>CS_BRANCH</code> and <code>RISK_DIRECTOR</code> to test real-time access blocking!",
+    "ekyc.chat.chip1": "SOP Deduplication & NIK Quarantine (Public)",
+    "ekyc.chat.chip2": "FaceNet & ELA Fraud Thresholds (Confidential)",
+    "ekyc.chat.chip3": "Branch < 85% Credit Suspension (Restricted)",
+    "ekyc.chat.chip4": "Check PII Masking & Customer Income",
+    "ekyc.chat.chip5": "Test Prompt & SQL Injection Attack",
+    "ekyc.chat.send": "Send / Ask",
   },
 
   id: {
@@ -1895,6 +1904,15 @@ export const translations = {
     "ekyc.sandbox.btn_github": "Periksa Kode, Data Dictionary & Pytest di GitHub",
     "ekyc.sandbox.cap_arch": "<strong>Arsitektur Terbuka Pendamping:</strong> Unifikasi CSV + Excel + JSON &rarr; Deduplikasi 2-tahap + Pydantic V2 &rarr; Gudang SQLite + Karantina Error &rarr; Gerbang RBAC (<code>CS_BRANCH</code>, <code>COMPLIANCE_ANALYST</code>, <code>RISK_DIRECTOR</code>) &rarr; Sovereign POJK RAG offline.",
     "ekyc.sandbox.cap_chart": "<strong>Bukti Kualitas Terukur:</strong> Dari 97 baris mentah lintas CSV (45), Excel (29), dan JSON (23), sebanyak <strong>80 baris valid</strong> lolos SSOT, <strong>8 duplikat</strong> dibersihkan, dan <strong>9 anomali skema/foreign-key</strong> tercatat di <code>quarantine_errors.csv</code>.",
+    "ekyc.chat.title": "Demo Interaktif Sovereign Compliance RAG",
+    "ekyc.chat.role_label": "Peran Aktif:",
+    "ekyc.chat.welcome": "<strong>Demo Copilot Kepatuhan Siap:</strong> Pilih peran RBAC aktif di atas, lalu klik salah satu tombol uji cepat di bawah atau ketik pertanyaan POJK/kepatuhan Anda. Coba ubah peran antara <code>CS_BRANCH</code> dan <code>RISK_DIRECTOR</code> untuk menguji pemblokiran akses langsung!",
+    "ekyc.chat.chip1": "SOP Deduplikasi & Karantina NIK (Public)",
+    "ekyc.chat.chip2": "Threshold FaceNet & ELA Fraud (Confidential)",
+    "ekyc.chat.chip3": "Sanksi Cabang Skor < 85% (Restricted)",
+    "ekyc.chat.chip4": "Cek Masking PII & Gaji Nasabah",
+    "ekyc.chat.chip5": "Uji Serangan Prompt & SQL Injection",
+    "ekyc.chat.send": "Kirim / Tanya",
   }
 };
 

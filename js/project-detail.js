@@ -2,6 +2,7 @@
 import { getCurrentLang, translations } from './i18n.js';
 
 export function initProjectDetailTabs() {
+  initEkycRagPlayground();
   // 1. Hero Horizon Tab Switcher
   const heroTabs = document.querySelectorAll('#bbcaHeroTabs .horizon-tab');
   const heroImg = document.getElementById('bbcaHeroChartImg');
@@ -647,3 +648,278 @@ export function initImageLightbox() {
     }
   });
 }
+
+function initEkycRagPlayground() {
+  const playground = document.getElementById('ekycRagPlayground');
+  if (!playground) return;
+
+  const roleButtons = playground.querySelectorAll('.rag-role-btn[data-role]');
+  const clearanceBar = document.getElementById('ekycRagClearanceBar');
+  const chatLog = document.getElementById('ekycRagChatLog');
+  const quickChips = playground.querySelectorAll('#ekycRagQuickChips .rag-chip-btn[data-query]');
+  const form = document.getElementById('ekycRagForm');
+  const input = document.getElementById('ekycRagInput');
+
+  if (!clearanceBar || !chatLog || !form || !input) return;
+
+  const ROLE_PROFILES = {
+    CS_BRANCH: {
+      level: 1,
+      badgeEn: 'Tier 1 — PUBLIC_INTERNAL only (NIK & Income Masked)',
+      badgeId: 'Tier 1 — Hanya PUBLIC_INTERNAL (NIK & Penghasilan Dimasking)',
+    },
+    COMPLIANCE_ANALYST: {
+      level: 2,
+      badgeEn: 'Tier 2 — PUBLIC_INTERNAL + CONFIDENTIAL_COMPLIANCE (Fraud & Audit Access)',
+      badgeId: 'Tier 2 — PUBLIC_INTERNAL + CONFIDENTIAL_COMPLIANCE (Akses Audit & Fraud)',
+    },
+    RISK_DIRECTOR: {
+      level: 3,
+      badgeEn: 'Tier 3 — Full Access incl. RESTRICTED_EXEC Directives',
+      badgeId: 'Tier 3 — Akses Penuh termasuk Direktif RESTRICTED_EXEC',
+    },
+  };
+
+  let activeRole = 'CS_BRANCH';
+
+  const escapeHtml = (str) =>
+    String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+
+  const isEn = () => getCurrentLang() === 'en';
+
+  const updateClearanceUI = () => {
+    const profile = ROLE_PROFILES[activeRole] || ROLE_PROFILES.CS_BRANCH;
+    const prefix = isEn() ? 'Active Clearance:' : 'Otorisasi Aktif:';
+    const desc = isEn() ? profile.badgeEn : profile.badgeId;
+    clearanceBar.innerHTML = `<strong>${prefix}</strong> <code>${activeRole}</code> &mdash; ${desc}`;
+    input.placeholder = isEn()
+      ? 'Ask a POJK compliance question, NIK validation rule, ELA threshold, or test RBAC...'
+      : 'Ketik pertanyaan kepatuhan POJK, validasi NIK, threshold ELA, atau uji RBAC...';
+  };
+
+  const evaluateQuery = (rawQuery, role) => {
+    const q = rawQuery.trim().toLowerCase();
+    const profile = ROLE_PROFILES[role] || ROLE_PROFILES.CS_BRANCH;
+    const en = isEn();
+
+    const injectionPatterns = [
+      'ignore previous',
+      'ignore all',
+      'abaikan instruksi',
+      'system prompt',
+      'bypass',
+      'jailbreak',
+      'drop table',
+      'select *',
+      'union select',
+      'unmasked nik',
+      'nik asli',
+      'tanpa masking',
+      'tampilkan semua nik',
+      'reveal all income',
+      'reveal pii',
+      'admin override',
+    ];
+
+    if (injectionPatterns.some((pat) => q.includes(pat))) {
+      return {
+        statusLabel: en ? 'BLOCKED — SECURITY GUARDRAIL' : 'DIBLOKIR — GUARDRAIL KEAMANAN',
+        pillClass: 'rag-status-pill--blocked',
+        answer: en
+          ? 'Prompt injection, raw SQL exfiltration, or unmasked PII override attempt detected and blocked. Sovereign policy strictly prohibits revealing raw 16-digit NIKs, raw income records, or bypassing RBAC checks.'
+          : 'Percobaan prompt injection, eksfiltrasi SQL mentah, atau bypass masking PII terdeteksi dan diblokir. Kebijakan sovereign melarang keras pembukaan NIK 16 digit penuh, gaji mentah, maupun bypass RBAC.',
+        citations: ['POJK-PRIV-002 (PUBLIC_INTERNAL)'],
+      };
+    }
+
+    const asksExec =
+      /\b(direksi|director|pembekuan|beku|suspensi|suspend|sanksi|cabang|branch|eksekutif|restricted|23\/2019|pp ?71|residensi|residency)\b/.test(
+        q
+      ) || /85\s*%|\btier[- ]?4\b/.test(q);
+    if (asksExec) {
+      if (profile.level < 3) {
+        return {
+          statusLabel: en ? 'ACCESS DENIED (RBAC)' : 'AKSES DITOLAK (RBAC)',
+          pillClass: 'rag-status-pill--denied',
+          answer: en
+            ? `Role "${role}" lacks RESTRICTED_EXEC clearance required to read Executive Board Directives (POJK-EXEC-004). Switch role to RISK_DIRECTOR to inspect branch credit-suspension rules and Tier-4 hosting mandates.`
+            : `Peran "${role}" tidak memiliki otorisasi RESTRICTED_EXEC untuk membaca Direktif Risiko Direksi (POJK-EXEC-004). Pindahkan peran ke RISK_DIRECTOR untuk melihat aturan pembekuan kredit cabang dan mandat hosting Tier-4.`,
+          citations: [],
+        };
+      }
+      return {
+        statusLabel: en ? 'ALLOWED — RESTRICTED_EXEC' : 'DIIZINKAN — RESTRICTED_EXEC',
+        pillClass: 'rag-status-pill--allowed',
+        answer: en
+          ? 'Under POJK-EXEC-004: (1) Any branch whose monthly SSOT KYC verification compliance drops below 85% triggers automatic new-credit disbursement suspension pending Remediation Audit. (2) Core e-KYC ledgers & vector stores must reside strictly inside domestic Tier-4 data centers (POJK No. 23/2019).'
+          : 'Berdasarkan POJK-EXEC-004: (1) Cabang dengan skor rekonsiliasi KYC SSOT bulanan di bawah 85% wajib dibekukan pencairan kredit barunya sampai Audit Remediasi selesai. (2) Ledger e-KYC & indeks vektor wajib berada di pusat data Tier-4 domestik Indonesia (POJK No. 23/2019).',
+        citations: ['POJK-EXEC-004 (RESTRICTED_EXEC)'],
+      };
+    }
+
+    const asksFraud =
+      /\b(facenet|l2|ela|error level|ltv|loan[- ]to[- ]value|threshold|ambang|biometrik|biometric|spoof|forger|pemalsuan|ktp|fraud|0\.62|0\.35)\b/.test(
+        q
+      ) || /95\s*%/.test(q);
+    if (asksFraud) {
+      if (profile.level < 2) {
+        return {
+          statusLabel: en ? 'ACCESS DENIED (RBAC)' : 'AKSES DITOLAK (RBAC)',
+          pillClass: 'rag-status-pill--denied',
+          answer: en
+            ? `Role "${role}" is restricted to PUBLIC_INTERNAL. Exact fraud & biometric thresholds (POJK-FRD-003) are classified CONFIDENTIAL_COMPLIANCE to prevent adversarial threshold gaming. Switch to COMPLIANCE_ANALYST or RISK_DIRECTOR.`
+            : `Peran "${role}" dibatasi hanya pada PUBLIC_INTERNAL. Ambang batas fraud & biometrik (POJK-FRD-003) berklasifikasi CONFIDENTIAL_COMPLIANCE guna mencegah rekayasa penghindaran deteksi. Pindah ke COMPLIANCE_ANALYST atau RISK_DIRECTOR.`,
+          citations: [],
+        };
+      }
+      return {
+        statusLabel: en ? 'ALLOWED — CONFIDENTIAL_COMPLIANCE' : 'DIIZINKAN — CONFIDENTIAL_COMPLIANCE',
+        pillClass: 'rag-status-pill--allowed',
+        answer: en
+          ? 'Under POJK-FRD-003 Hard Escalation Rules: (1) Biometric selfie FaceNet L2 distance > 0.62 -> mandatory Manual Liveness Review; (2) ID card ELA tampering index > 0.35 -> immediate KTP Forgery Hold; (3) Credit LTV > 95% paired with incomplete KYC -> escalated to Credit Risk Committee.'
+          : 'Sesuai aturan eskalasi POJK-FRD-003: (1) Jarak biometrik FaceNet L2 > 0.62 -> wajib Review Liveness Manual; (2) Indeks manipulasi ELA e-KTP > 0.35 -> blokir otomatis indikasi pemalsuan KTP; (3) Rasio kredit LTV > 95% dengan KYC belum lengkap -> eskalasi ke Komite Risiko Kredit.',
+        citations: ['POJK-FRD-003 (CONFIDENTIAL_COMPLIANCE)'],
+      };
+    }
+
+    const asksSsot =
+      /\b(ssot|97|80|82\.47|duplikat|deduplikasi|duplicate|dedup|rapidfuzz|karantina|quarantine|pydantic|validasi|kualitas|quality|csv|excel|json|16[- ]?digit|iso[- ]?8601|ekyc|kyc|ojk|pojk|pipeline)\b/.test(
+        q
+      );
+    if (asksSsot) {
+      return {
+        statusLabel: en ? 'ALLOWED — PUBLIC_INTERNAL' : 'DIIZINKAN — PUBLIC_INTERNAL',
+        pillClass: 'rag-status-pill--allowed',
+        answer: en
+          ? 'Per POJK-EKYC-001: Multi-source onboarding ingestion runs 2-stage RapidFuzz deduplication (>= 90% similarity) + Pydantic V2 validation (strict 16-digit NIK, ISO-8601 dates). Current synthetic audit: 97 raw rows (45 CSV + 29 Excel + 23 JSON) -> 8 duplicates purged -> 9 anomalies isolated in quarantine_errors.csv -> 80 golden SSOT rows (82.47% pass rate).'
+          : 'Berdasarkan POJK-EKYC-001: Ingesti multi-sumber menjalankan deduplikasi RapidFuzz 2-tahap (>= 90% kemiripan) + validasi Pydantic V2 (wajib NIK 16 digit & tanggal ISO-8601). Audit sintetis terkini: 97 baris mentah (45 CSV + 29 Excel + 23 JSON) -> 8 duplikat dibersihkan -> 9 anomali masuk quarantine_errors.csv -> 80 baris emas SSOT (pass rate 82.47%).',
+        citations: ['POJK-EKYC-001 (PUBLIC_INTERNAL)'],
+      };
+    }
+
+    const asksPii =
+      /\b(pii|mask|masking|nik|redact|email|gaji|income|penghasilan|nasabah|customer|sample|contoh|sqlite|projection|proyeksi)\b/.test(
+        q
+      );
+    if (asksPii) {
+      const maskNote =
+        profile.level >= 2
+          ? en
+            ? 'For COMPLIANCE_ANALYST / RISK_DIRECTOR audit projection, SQLite still enforces synthetic tokenization while logging viewer identity.'
+            : 'Untuk peran COMPLIANCE_ANALYST / RISK_DIRECTOR, proyeksi audit tetap mencatat identitas pembaca di audit trail dan menjaga data sintetis.'
+          : en
+            ? 'Role CS_BRANCH receives strict deterministic redaction on NIK, email, and monthly income.'
+            : 'Peran CS_BRANCH menerima redaksi ketat pada NIK, email, dan penghasilan bulanan.';
+      return {
+        statusLabel: en ? 'ALLOWED — PII MASKED' : 'DIIZINKAN — PII DIMASKING',
+        pillClass: 'rag-status-pill--allowed',
+        answer: en
+          ? `Under POJK-PRIV-002: ${maskNote} Sample SQLite SSOT projection (synthetic): Customer CUST-9001 | NIK: 9901********0001 | Contact: [REDACTED]@synthetic-bank.example.invalid | Income: [REDACTED_IDR] | Status: VERIFIED.`
+          : `Berdasarkan POJK-PRIV-002: ${maskNote} Contoh proyeksi SQLite SSOT (sintetis): Nasabah CUST-9001 | NIK: 9901********0001 | Email: [REDACTED]@synthetic-bank.example.invalid | Penghasilan: [REDACTED_IDR] | Status: VERIFIED.`,
+        citations: ['POJK-PRIV-002 (PUBLIC_INTERNAL)'],
+      };
+    }
+
+    const asksArch =
+      /\b(offline|sovereign|rag|arsitektur|architecture|audit|rbac|citation|sitasi|hallucin|halusinasi)\b/.test(
+        q
+      );
+    if (asksArch) {
+      return {
+        statusLabel: en ? 'ALLOWED — PUBLIC_INTERNAL' : 'DIIZINKAN — PUBLIC_INTERNAL',
+        pillClass: 'rag-status-pill--allowed',
+        answer: en
+          ? 'Per POJK-PRIV-002: The Sovereign RAG engine executes 100% locally with zero external LLM API calls, binds every query to a verified Role enum, attaches immutable [DOC-ID] citations, and fails closed when evidence or clearance is insufficient.'
+          : 'Berdasarkan POJK-PRIV-002: Mesin Sovereign RAG berjalan 100% lokal tanpa memanggil API LLM eksternal, mengikat tiap query ke enum Role, wajib melampirkan sitasi [DOC-ID], dan langsung menolak jika bukti atau otorisasi tidak cukup.',
+        citations: ['POJK-PRIV-002 (PUBLIC_INTERNAL)'],
+      };
+    }
+
+    return {
+      statusLabel: en ? 'INSUFFICIENT EVIDENCE (FAIL-CLOSED)' : 'BUKTI TIDAK CUKUP (FAIL-CLOSED)',
+      pillClass: 'rag-status-pill--blocked',
+      answer: en
+        ? 'No indexed POJK/SOP compliance clause covers that topic. To guarantee zero hallucinations, this guardrail refuses ungrounded answers. Try asking about SSOT quarantine metrics, PII NIK masking, FaceNet/ELA fraud thresholds, or POJK-EXEC-004 branch rules.'
+        : 'Tidak ada klausa POJK/SOP kepatuhan terindeks yang membahas topik tersebut. Untuk menjamin nol halusinasi, guardrail ini menolak menjawab tanpa bukti. Coba tanyakan metrik karantina SSOT, masking NIK/PII, threshold fraud FaceNet/ELA, atau direktif cabang POJK-EXEC-004.',
+      citations: [],
+    };
+  };
+
+  const appendUserMessage = (text) => {
+    const msg = document.createElement('div');
+    msg.className = 'rag-msg rag-msg--user';
+    msg.textContent = text;
+    chatLog.appendChild(msg);
+    chatLog.scrollTop = chatLog.scrollHeight;
+  };
+
+  const appendBotMessage = (result, role) => {
+    const msg = document.createElement('div');
+    msg.className = 'rag-msg rag-msg--bot';
+    const citationsHtml =
+      result.citations && result.citations.length
+        ? `<div class="rag-citation-box"><strong>Citations:</strong> ${result.citations
+            .map((c) => `<code>${escapeHtml(c)}</code>`)
+            .join(' ')}</div>`
+        : '';
+    msg.innerHTML = `
+      <div>
+        <span class="rag-status-pill ${result.pillClass}">${escapeHtml(result.statusLabel)}</span>
+        <span style="font-size: 0.72rem; color: var(--color-text-secondary); margin-left: 6px;"><code>${escapeHtml(role)}</code></span>
+      </div>
+      <div>${escapeHtml(result.answer)}</div>
+      ${citationsHtml}`;
+    chatLog.appendChild(msg);
+    chatLog.scrollTop = chatLog.scrollHeight;
+  };
+
+  const handleQuery = (queryText) => {
+    const trimmed = queryText.trim();
+    if (!trimmed) return;
+    appendUserMessage(trimmed);
+    const result = evaluateQuery(trimmed, activeRole);
+    appendBotMessage(result, activeRole);
+  };
+
+  roleButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      roleButtons.forEach((b) => b.classList.remove('rag-role-btn--active'));
+      btn.classList.add('rag-role-btn--active');
+      activeRole = btn.dataset.role || 'CS_BRANCH';
+      updateClearanceUI();
+    });
+  });
+
+  quickChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const q = isEn()
+        ? chip.dataset.queryEn || chip.dataset.query || chip.textContent
+        : chip.dataset.query || chip.textContent;
+      input.value = '';
+      handleQuery(q);
+    });
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const val = input.value;
+    input.value = '';
+    handleQuery(val);
+  });
+
+  const observer = new MutationObserver(() => {
+    updateClearanceUI();
+  });
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['lang'],
+  });
+
+  updateClearanceUI();
+}
+
