@@ -559,6 +559,8 @@ export function initImageLightbox() {
       const ekycBdg = document.getElementById('ekycPipeBadge');
       const ekycRagCap = document.getElementById('ekycRagCaption');
       const ekycRagBdg = document.getElementById('ekycRagBadge');
+      const ekycUserRagCap = document.getElementById('ekycUserRagCaption');
+      const ekycUserRagBdg = document.getElementById('ekycUserRagBadge');
       const plnCap = document.getElementById('plnPipeCaption');
       const plnBdg = document.getElementById('plnPipeBadge');
       const intiCap = document.getElementById('intiPipeCaption');
@@ -570,8 +572,11 @@ export function initImageLightbox() {
         title = ekycBdg ? ekycBdg.textContent : 'e-KYC Operational Step';
         desc = ekycCap ? ekycCap.innerText : '';
       } else if (left.contains(document.getElementById('ekycRagImg'))) {
-        title = ekycRagBdg ? ekycRagBdg.textContent : 'AI Compliance Copilot';
+        title = ekycRagBdg ? ekycRagBdg.textContent : 'Admin Compliance Copilot';
         desc = ekycRagCap ? ekycRagCap.innerText : '';
+      } else if (left.contains(document.getElementById('ekycUserRagImg'))) {
+        title = ekycUserRagBdg ? ekycUserRagBdg.textContent : 'Customer RAG Assistant';
+        desc = ekycUserRagCap ? ekycUserRagCap.innerText : '';
       } else if (left.contains(document.getElementById('bbcaPipeImg'))) {
         title = bbcaBdg ? bbcaBdg.textContent : 'BBCA Pipeline Step';
         desc = bbcaCap ? bbcaCap.innerText : '';

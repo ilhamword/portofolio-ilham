@@ -917,7 +917,7 @@ export const translations = {
 
     // e-KYC Governance (EN)
     "ekyc.gov.lead": "Architectural trade-offs, deterministic validation guardrails, and 4-Role Entra ID access governance enforcing Zero-PII compliance.",
-    "ekyc.gov.v1": "<strong>Regex + Dukcapil + Pydantic V2 (SSOT):</strong> Deterministic field parsing from local EasyOCR extracts all 10 mandatory KTP fields locally, paired with Pydantic V2 validation in the companion reconciliation warehouse.",
+    "ekyc.gov.v1": "<strong>Deterministic OCR &amp; Account NIK Binding:</strong> Regex-normalized field extraction via local CUDA EasyOCR parses all 10 KTP fields locally and cross-checks digits against the logged-in account NIK.",
     "ekyc.gov.v2": "<strong>Full National Kemendagri Verification (38/514/7,285):</strong> Decomposes birth digits (<code>DD + 40</code> offset for females), enforces region match against all 38 provinces, 514 regencies/cities, and 7,285 districts, and flags duplicates.",
     "ekyc.gov.v3": "<strong>Swappable Biometric &amp; Forensic Thresholds:</strong> Enforces 5-point aligned <code>ArcFace ONNX</code> or <code>FaceNet 512-D</code> matching alongside <code>2D FFT</code> screen-replay detection and <code>JPEG ELA</code> tamper checks.",
     "ekyc.gov.d1": "<strong>On-Premise PyTorch CUDA + CPU ONNX Isolation:</strong> EasyOCR runs locally on GPU while <code>ArcFace ONNX</code> executes on CPU <code>onnxruntime</code>, preventing CUDA/cuDNN dependency collisions on 6GB consumer GPUs.",
@@ -987,17 +987,6 @@ export const translations = {
     "itb.gov.r3_scope": "Shift quota orchestration, BPJS sync audit logs &amp; MCU/SKS institutional reporting",
     "itb.gov.r3_priv": "Audited administrative trace across reservations without raw SSO password exposure",
 
-    // e-KYC Open-Source Compliance Sandbox (EN)
-    "ekyc.sandbox.kicker": "Auditable Open-Source Companion",
-    "ekyc.sandbox.title": "Multi-Format Compliance Reconciliation & Automated Pytest Proofs",
-    "ekyc.sandbox.lead": "Because institutional banking codebases are confidential, this project is paired with a 100% synthetic open-source verification repository demonstrating CSV/Excel/JSON reconciliation, RapidFuzz deduplication, quarantine logging, PII masking, RBAC, and offline POJK RAG verified by 9/9 passing pytest assertions.",
-    "ekyc.sandbox.badge1": "9 / 9 Pytest Passing",
-    "ekyc.sandbox.badge2": "80 / 97 Valid SSOT (82.47%)",
-    "ekyc.sandbox.badge3": "100% Synthetic Safe Data",
-    "ekyc.sandbox.btn_github": "Inspect Source, Data Dictionary & Tests on GitHub",
-    "ekyc.sandbox.cap_arch": "<strong>Companion Open Architecture:</strong> CSV + Excel + JSON ingestion &rarr; 2-stage dedup + Pydantic V2 &rarr; SQLite SSOT + Quarantine log &rarr; RBAC gate (<code>CS_BRANCH</code>, <code>COMPLIANCE_ANALYST</code>, <code>RISK_DIRECTOR</code>) &rarr; Offline Sovereign POJK RAG.",
-    "ekyc.sandbox.cap_chart": "<strong>Auditable Quality Proof:</strong> Out of 97 raw rows across CSV (45), Excel (29), and JSON (23), <strong>80 valid rows</strong> committed to SSOT, <strong>8 duplicates</strong> purged, and <strong>9 schema/foreign-key anomalies</strong> tracked in <code>quarantine_errors.csv</code>.",
-    "ekyc.sandbox.back_to_arch": "Back to Hybrid Architecture & Gallery",
     "ekyc.hero.cta_arch": "Explore Architecture & Gallery",
     "ekyc.hero.cta_repo": "Core e-KYC Repo (FastAPI & RAG)",
     "bbca.hero.cta_repo": "View Code, Results & Tests on GitHub",
@@ -1920,7 +1909,7 @@ export const translations = {
 
     // e-KYC Governance (ID)
     "ekyc.gov.lead": "Pertimbangan arsitektur, pagar validasi deterministik ketat, serta tata kelola akses 4-Peran Entra ID untuk kepatuhan Zero-PII.",
-    "ekyc.gov.v1": "<strong>Regex + Dukcapil + Pydantic V2 (SSOT):</strong> Parsing deterministik dari EasyOCR lokal mengekstrak 10 kolom wajib KTP tanpa cloud luar, lalu dipadukan dengan skema ketat Pydantic V2 pada gudang SSOT pendamping.",
+    "ekyc.gov.v1": "<strong>OCR Deterministik &amp; Validasi Silang NIK Akun:</strong> Parsing regex deterministik dari EasyOCR CUDA mengekstrak 10 kolom KTP secara lokal sekaligus memverifikasi kecocokan terhadap NIK akun terdaftar.",
     "ekyc.gov.v2": "<strong>Verifikasi Wilayah Kemendagri Penuh (38/514/7.285):</strong> Membedah digit tanggal lahir (offset <code>DD + 40</code> wanita), mewajibkan kecocokan dengan 38 provinsi, 514 kab/kota, dan 7.285 kecamatan, serta mendeteksi duplikasi.",
     "ekyc.gov.v3": "<strong>Ambang Batas Biometrik Swappable &amp; Forensik:</strong> Menerapkan pencocokan <code>ArcFace ONNX</code> 5-titik atau fallback <code>FaceNet 512-D</code> bersama deteksi replay layar <code>2D FFT</code> serta uji manipulasi <code>JPEG ELA</code>.",
     "ekyc.gov.d1": "<strong>PyTorch CUDA Lokal + Isolasi ONNX CPU:</strong> EasyOCR berjalan di GPU lokal sedangkan <code>ArcFace ONNX</code> dieksekusi di CPU <code>onnxruntime</code>, mencegah bentrok CUDA/cuDNN pada GPU 6GB.",
@@ -1990,17 +1979,6 @@ export const translations = {
     "itb.gov.r3_scope": "Orkestrasi kuota shift, log sinkronisasi BPJS PCare &amp; pelaporan operasional MCU/SKS",
     "itb.gov.r3_priv": "Jejak audit administratif tercatat penuh tanpa mengekspos kredensial mentah akun SSO civitas",
 
-    // e-KYC Open-Source Compliance Sandbox (ID)
-    "ekyc.sandbox.kicker": "Repositori Terbuka Terverifikasi",
-    "ekyc.sandbox.title": "Rekonsiliasi Data Kepatuhan Multi-Format & Bukti Tes Otomatis Pytest",
-    "ekyc.sandbox.lead": "Karena kode produksi perbankan bersifat rahasia, proyek ini dilengkapi repositori verifikasi open-source 100% data sintetis yang mendemonstrasikan rekonsiliasi CSV/Excel/JSON, deduplikasi RapidFuzz, karantina error, masking PII, RBAC, serta POJK RAG offline yang lulus 9/9 tes pytest.",
-    "ekyc.sandbox.badge1": "9 / 9 Tes Pytest Lolos",
-    "ekyc.sandbox.badge2": "80 / 97 SSOT Valid (82,47%)",
-    "ekyc.sandbox.badge3": "100% Data Sintetis Aman",
-    "ekyc.sandbox.btn_github": "Periksa Kode, Data Dictionary & Pytest di GitHub",
-    "ekyc.sandbox.cap_arch": "<strong>Arsitektur Terbuka Pendamping:</strong> Unifikasi CSV + Excel + JSON &rarr; Deduplikasi 2-tahap + Pydantic V2 &rarr; Gudang SQLite + Karantina Error &rarr; Gerbang RBAC (<code>CS_BRANCH</code>, <code>COMPLIANCE_ANALYST</code>, <code>RISK_DIRECTOR</code>) &rarr; Sovereign POJK RAG offline.",
-    "ekyc.sandbox.cap_chart": "<strong>Bukti Kualitas Terukur:</strong> Dari 97 baris mentah lintas CSV (45), Excel (29), dan JSON (23), sebanyak <strong>80 baris valid</strong> lolos SSOT, <strong>8 duplikat</strong> dibersihkan, dan <strong>9 anomali skema/foreign-key</strong> tercatat di <code>quarantine_errors.csv</code>.",
-    "ekyc.sandbox.back_to_arch": "Kembali ke Arsitektur Hibrida & Galeri",
     "ekyc.hero.cta_arch": "Lihat Arsitektur & Galeri",
     "ekyc.hero.cta_repo": "Repo Utama e-KYC (FastAPI & RAG)",
     "bbca.hero.cta_repo": "Lihat Kode, Hasil & Tes di GitHub",
