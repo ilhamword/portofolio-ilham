@@ -355,89 +355,87 @@ export function initProjectDetailTabs() {
     });
   }
 
-  // 10. eKYC Pipeline Showcase Tab Switcher
-  const ekycPipeTabs = document.querySelectorAll('#ekycPipeTabs .horizon-tab');
-  const ekycPipeImg = document.getElementById('ekycPipeImg');
-  const ekycPipeCaption = document.getElementById('ekycPipeCaption');
-  const ekycPipeBadge = document.getElementById('ekycPipeBadge');
-  const ekycPipeTags = document.getElementById('ekycPipeTags');
+  // 10-12. eKYC Pipeline & Dual RAG Multi-Part Showcase Tab Switchers
+  const bindEkycShowcaseTabs = (
+    tabSelector,
+    imgId,
+    captionId,
+    badgeId,
+    tagsId,
+    defaultBadge,
+    defaultCapKey
+  ) => {
+    const tabs = document.querySelectorAll(tabSelector);
+    const imgEl = document.getElementById(imgId);
+    const capEl = document.getElementById(captionId);
+    const badgeEl = document.getElementById(badgeId);
+    const tagsEl = document.getElementById(tagsId);
+    if (!tabs.length || !imgEl) return;
 
-  if (ekycPipeTabs.length > 0 && ekycPipeImg) {
-    ekycPipeTabs.forEach((tab) => {
+    tabs.forEach((tab) => {
       tab.addEventListener('click', (e) => {
         e.stopPropagation();
-        ekycPipeTabs.forEach((t) => t.classList.remove('horizon-tab--active'));
+        tabs.forEach((t) => t.classList.remove('horizon-tab--active'));
         tab.classList.add('horizon-tab--active');
 
         const newSrc = tab.getAttribute('data-src');
-        const badge = tab.getAttribute('data-badge') || 'Pipeline Step';
-        const captionKey = tab.getAttribute('data-caption-key') || 'ekyc.pipe.cap_selfie';
+        const badge = tab.getAttribute('data-badge') || defaultBadge;
+        const captionKey = tab.getAttribute('data-caption-key') || defaultCapKey;
         const tags = tab.getAttribute('data-tags') || '';
         const currentLang = getCurrentLang();
         const dict = translations[currentLang] || translations.en;
 
-        ekycPipeImg.style.opacity = '0.3';
+        imgEl.style.opacity = '0.3';
         setTimeout(() => {
-          ekycPipeImg.src = newSrc;
-          ekycPipeImg.style.opacity = '1';
+          imgEl.src = newSrc;
+          imgEl.style.opacity = '1';
         }, 120);
 
-        if (ekycPipeBadge) ekycPipeBadge.textContent = badge;
-        if (ekycPipeCaption) {
-          ekycPipeCaption.setAttribute('data-i18n-html', captionKey);
-          ekycPipeCaption.innerHTML = dict[captionKey] || '';
+        if (badgeEl) badgeEl.textContent = badge;
+        if (capEl) {
+          capEl.setAttribute('data-i18n-html', captionKey);
+          capEl.innerHTML = dict[captionKey] || '';
         }
-        if (ekycPipeTags && tags) {
-          const tagArray = tags.split(',');
-          ekycPipeTags.innerHTML = tagArray
-            .map((t, idx) => `<span class="tag ${idx === 0 ? 'tag--accent' : ''}" style="font-size: 0.68rem; padding: 2px 8px;">${t.trim()}</span>`)
+        if (tagsEl && tags) {
+          tagsEl.innerHTML = tags
+            .split(',')
+            .map(
+              (t, idx) =>
+                `<span class="tag ${idx === 0 ? 'tag--accent' : ''}" style="font-size: 0.68rem; padding: 2px 8px;">${t.trim()}</span>`
+            )
             .join('');
         }
       });
     });
-  }
+  };
 
-  // 11. eKYC RAG Copilot Tab Switcher
-  const ekycRagTabs = document.querySelectorAll('#ekycRagTabs .horizon-tab');
-  const ekycRagImg = document.getElementById('ekycRagImg');
-  const ekycRagCaption = document.getElementById('ekycRagCaption');
-  const ekycRagBadge = document.getElementById('ekycRagBadge');
-  const ekycRagTags = document.getElementById('ekycRagTags');
-
-  if (ekycRagTabs.length > 0 && ekycRagImg) {
-    ekycRagTabs.forEach((tab) => {
-      tab.addEventListener('click', (e) => {
-        e.stopPropagation();
-        ekycRagTabs.forEach((t) => t.classList.remove('horizon-tab--active'));
-        tab.classList.add('horizon-tab--active');
-
-        const newSrc = tab.getAttribute('data-src');
-        const badge = tab.getAttribute('data-badge') || 'RAG Assistant';
-        const captionKey = tab.getAttribute('data-caption-key') || 'ekyc.rag.cap_kb';
-        const tags = tab.getAttribute('data-tags') || '';
-        const currentLang = getCurrentLang();
-        const dict = translations[currentLang] || translations.en;
-
-        ekycRagImg.style.opacity = '0.3';
-        setTimeout(() => {
-          ekycRagImg.src = newSrc;
-          ekycRagImg.style.opacity = '1';
-        }, 120);
-
-        if (ekycRagBadge) ekycRagBadge.textContent = badge;
-        if (ekycRagCaption) {
-          ekycRagCaption.setAttribute('data-i18n-html', captionKey);
-          ekycRagCaption.innerHTML = dict[captionKey] || '';
-        }
-        if (ekycRagTags && tags) {
-          const tagArray = tags.split(',');
-          ekycRagTags.innerHTML = tagArray
-            .map((t, idx) => `<span class="tag ${idx === 0 ? 'tag--accent' : ''}" style="font-size: 0.68rem; padding: 2px 8px;">${t.trim()}</span>`)
-            .join('');
-        }
-      });
-    });
-  }
+  bindEkycShowcaseTabs(
+    '#ekycPipeTabs .horizon-tab',
+    'ekycPipeImg',
+    'ekycPipeCaption',
+    'ekycPipeBadge',
+    'ekycPipeTags',
+    'Pipeline Step',
+    'ekyc.pipe.cap_scanner'
+  );
+  bindEkycShowcaseTabs(
+    '#ekycRagTabs .horizon-tab',
+    'ekycRagImg',
+    'ekycRagCaption',
+    'ekycRagBadge',
+    'ekycRagTags',
+    'Admin Copilot Trace',
+    'ekyc.rag.cap_admin_p1'
+  );
+  bindEkycShowcaseTabs(
+    '#ekycUserRagTabs .horizon-tab',
+    'ekycUserRagImg',
+    'ekycUserRagCaption',
+    'ekycUserRagBadge',
+    'ekycUserRagTags',
+    'Customer Assistant Trace',
+    'ekyc.rag.cap_user_p1'
+  );
 
   // 13. ITB Healthcare Hero Tab Switcher
   const itbHeroTabs = document.querySelectorAll('#itbHeroTabs .horizon-tab');

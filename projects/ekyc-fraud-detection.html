@@ -629,54 +629,63 @@
           </p>
         </div>
 
-        <!-- RAG Tab Switcher Box -->
-        <div style="margin-top: var(--space-xl);">
+        <!-- RAG Tab Switcher Box 1: Admin Staff Compliance Copilot (5-Part Full Trace) -->
+        <div style="margin-top: var(--space-xl); display: flex; flex-direction: column; gap: var(--space-xl);">
           <div class="preview-window">
             <div class="preview-window__bar">
               <div class="preview-window__dots">
                 <span></span><span></span><span></span>
               </div>
-              <span class="preview-window__title">verifid.copilot :: hermes3b-and-dual-rag</span>
-              <span class="preview-window__badge" id="ekycRagBadge">1. Admin Staff POJK Copilot</span>
+              <span class="preview-window__title">verifid.admin :: staff-pojk-rag-copilot (5-part trace)</span>
+              <span class="preview-window__badge" id="ekycRagBadge">Part 1: Query &amp; POJK Opening</span>
             </div>
             <div class="preview-window__body" style="padding: 0;">
               <!-- Navigation Tabs on Top -->
               <div style="padding: 10px 16px; background: #F8FAFC; border-bottom: 1px solid var(--color-border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
                 <div class="stock-chart-interactive__tabs" id="ekycRagTabs">
                   <button type="button" class="horizon-tab horizon-tab--active"
-                    data-src="/projects/ekyc/07_admin_rag_copilot.png"
-                    data-badge="1. Admin Staff POJK Copilot"
-                    data-caption-key="ekyc.rag.cap_admin_rag"
-                    data-tags="FAISS 384-D + TF-IDF, Ollama hermes3:3b, Human-in-the-Loop Action"
-                    data-i18n="ekyc.rag.tab_admin_rag">
-                    1. Staff POJK Copilot
+                    data-src="/projects/ekyc/07_admin_rag_copilot_1.png"
+                    data-badge="Part 1: Query &amp; POJK Opening"
+                    data-caption-key="ekyc.rag.cap_admin_p1"
+                    data-tags="Question Start, POJK No. 8/2023, Anti-Spoofing"
+                    data-i18n="ekyc.rag.tab_admin_p1">
+                    1. Query &amp; Opening
                   </button>
 
                   <button type="button" class="horizon-tab"
-                    data-src="/projects/ekyc/09_user_rag_assistant.png"
-                    data-badge="2. Scoped Customer Assistant"
-                    data-caption-key="ekyc.rag.cap_user_rag"
-                    data-tags="Zero Admin Telemetry, Scoped KB, UU PDP Rights"
-                    data-i18n="ekyc.rag.tab_user_rag">
-                    2. Customer Self-Help RAG
+                    data-src="/projects/ekyc/07_admin_rag_copilot_2.png"
+                    data-badge="Part 2: Passive &amp; Active Liveness"
+                    data-caption-key="ekyc.rag.cap_admin_p2"
+                    data-tags="Laplacian &gt;= 30.0, YCrCb Skin, 3-Stage EAR/MAR"
+                    data-i18n="ekyc.rag.tab_admin_p2">
+                    2. Liveness Rules
                   </button>
 
                   <button type="button" class="horizon-tab"
-                    data-src="/projects/ekyc/05_admin_hermes_drawer.png"
-                    data-badge="3. Hermes 3B Investigation Drawer"
-                    data-caption-key="ekyc.rag.cap_hermes_agent"
-                    data-tags="4-Step Zero-PII Trace, Structured JSON, Approve/Reject Action"
-                    data-i18n="ekyc.rag.tab_hermes_agent">
-                    3. Hermes 3B Case Drawer
+                    data-src="/projects/ekyc/07_admin_rag_copilot_3.png"
+                    data-badge="Part 3: MAR &amp; Kemendagri Pillars"
+                    data-caption-key="ekyc.rag.cap_admin_p3"
+                    data-tags="Mouth Aspect Ratio, Two-Factor Auth, Kemendagri 7,285"
+                    data-i18n="ekyc.rag.tab_admin_p3">
+                    3. NIK &amp; Two-Factor
                   </button>
 
                   <button type="button" class="horizon-tab"
-                    data-src="/projects/ekyc/04_admin_dashboard.png"
-                    data-badge="4. Audit Console &amp; Evidence Table"
-                    data-caption-key="ekyc.rag.cap_audit_console"
-                    data-tags="4-Role RBAC, Censor Masking, Live Search &amp; CSV Export"
-                    data-i18n="ekyc.rag.tab_audit_console">
-                    4. Audit Ledger Console
+                    data-src="/projects/ekyc/07_admin_rag_copilot_4.png"
+                    data-badge="Part 4: FaceNet Thresholds"
+                    data-caption-key="ekyc.rag.cap_admin_p4"
+                    data-tags="L2 &lt;= 0.85, Cosine &gt;= 0.60, Statutory Basis"
+                    data-i18n="ekyc.rag.tab_admin_p4">
+                    4. Biometric Limits
+                  </button>
+
+                  <button type="button" class="horizon-tab"
+                    data-src="/projects/ekyc/07_admin_rag_copilot_5.png"
+                    data-badge="Part 5: Model &amp; Sumber RAG"
+                    data-caption-key="ekyc.rag.cap_admin_p5"
+                    data-tags="Ollama hermes3:3b RAG, POJK &amp; UU PDP Citations, Source Chunks"
+                    data-i18n="ekyc.rag.tab_admin_p5">
+                    5. Sources &amp; Footer
                   </button>
                 </div>
                 <span style="font-size: 0.72rem; color: var(--color-accent); font-weight: 600;">
@@ -689,20 +698,99 @@
                 <div class="pipe-showcase-left" title="Klik untuk memperbesar">
                   <img
                     id="ekycRagImg"
-                    src="/projects/ekyc/07_admin_rag_copilot.png"
-                    alt="VerifID Staff Compliance Copilot &amp; Hermes 3B Showcase"
+                    src="/projects/ekyc/07_admin_rag_copilot_1.png"
+                    alt="Admin Staff Compliance RAG Copilot Full Trace"
                     class="pipe-showcase-img"
                     loading="lazy"
                   />
                 </div>
                 <div class="pipe-showcase-right">
-                  <div id="ekycRagCaption" class="pipe-step-card" data-i18n-html="ekyc.rag.cap_admin_rag">
-                    <strong>Staff Compliance RAG Copilot:</strong> Retrieves authoritative POJK &amp; UU PDP chunks via persistent FAISS 384-D + TF-IDF, answers casual Indonesian queries using Ollama <code>hermes3:3b</code>, and executes confirmed audit actions under staff RBAC.
+                  <div id="ekycRagCaption" class="pipe-step-card" data-i18n-html="ekyc.rag.cap_admin_p1">
+                    <strong>Admin RAG (Part 1/5 — Query &amp; Opening):</strong> Shows the staff prompt (<code>"Apa aturan POJK tentang biometric &amp; liveness?"</code>) and the opening grounded reply citing <code>POJK No. 8 Tahun 2023</code>.
                   </div>
                   <div style="display: flex; gap: 6px; flex-wrap: wrap;" id="ekycRagTags">
-                    <span class="tag tag--accent" style="font-size: 0.68rem; padding: 2px 8px;">FAISS 384-D + TF-IDF</span>
-                    <span class="tag" style="font-size: 0.68rem; padding: 2px 8px;">Ollama hermes3:3b</span>
-                    <span class="tag" style="font-size: 0.68rem; padding: 2px 8px;">Human-in-the-Loop Action</span>
+                    <span class="tag tag--accent" style="font-size: 0.68rem; padding: 2px 8px;">Question Start</span>
+                    <span class="tag" style="font-size: 0.68rem; padding: 2px 8px;">POJK No. 8/2023</span>
+                    <span class="tag" style="font-size: 0.68rem; padding: 2px 8px;">Anti-Spoofing</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RAG Tab Switcher Box 2: Customer-Scoped Assistant (4-Part Full Trace) -->
+          <div class="preview-window">
+            <div class="preview-window__bar">
+              <div class="preview-window__dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="preview-window__title">verifid.portal :: customer-scoped-rag (4-part trace)</span>
+              <span class="preview-window__badge" id="ekycUserRagBadge">Part 1: KYC Status Query</span>
+            </div>
+            <div class="preview-window__body" style="padding: 0;">
+              <!-- Navigation Tabs on Top -->
+              <div style="padding: 10px 16px; background: #F8FAFC; border-bottom: 1px solid var(--color-border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+                <div class="stock-chart-interactive__tabs" id="ekycUserRagTabs">
+                  <button type="button" class="horizon-tab horizon-tab--active"
+                    data-src="/projects/ekyc/09_user_rag_assistant_1.png"
+                    data-badge="Part 1: KYC Status Query"
+                    data-caption-key="ekyc.rag.cap_user_p1"
+                    data-tags="Status Lookup, Ref KYC-1EBE4CBE, APPROVED Summary"
+                    data-i18n="ekyc.rag.tab_user_p1">
+                    1. Status Query
+                  </button>
+
+                  <button type="button" class="horizon-tab"
+                    data-src="/projects/ekyc/09_user_rag_assistant_2.png"
+                    data-badge="Part 2: Scores &amp; UU PDP Query"
+                    data-caption-key="ekyc.rag.cap_user_p2"
+                    data-tags="Biometric 87.5%, Liveness 82.1%, UU PDP 27/2022"
+                    data-i18n="ekyc.rag.tab_user_p2">
+                    2. UU PDP Query
+                  </button>
+
+                  <button type="button" class="horizon-tab"
+                    data-src="/projects/ekyc/09_user_rag_assistant_3.png"
+                    data-badge="Part 3: Local FaceNet Safeguards"
+                    data-caption-key="ekyc.rag.cap_user_p3"
+                    data-tags="On-Device Embeddings, L2 0.85 Guardrail, Zero Leak"
+                    data-i18n="ekyc.rag.tab_user_p3">
+                    3. Data Isolation
+                  </button>
+
+                  <button type="button" class="horizon-tab"
+                    data-src="/projects/ekyc/09_user_rag_assistant_4.png"
+                    data-badge="Part 4: POJK Retention Clauses"
+                    data-caption-key="ekyc.rag.cap_user_p4"
+                    data-tags="POJK 11/2022 Pasal 54(2), POJK 8/2023 Pasal 63(1), Answer End"
+                    data-i18n="ekyc.rag.tab_user_p4">
+                    4. Closing Citations
+                  </button>
+                </div>
+                <span style="font-size: 0.72rem; color: var(--color-accent); font-weight: 600;">
+                  <i data-lucide="zoom-in" style="width:12px;height:12px;display:inline-block;vertical-align:middle;"></i> Klik gambar untuk Zoom
+                </span>
+              </div>
+
+              <!-- Split Container: Image on Left, Details on Right -->
+              <div class="pipe-showcase-split" style="border: none; border-radius: 0;">
+                <div class="pipe-showcase-left" title="Klik untuk memperbesar">
+                  <img
+                    id="ekycUserRagImg"
+                    src="/projects/ekyc/09_user_rag_assistant_1.png"
+                    alt="Customer Self-Help RAG Assistant Full Trace"
+                    class="pipe-showcase-img"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="pipe-showcase-right">
+                  <div id="ekycUserRagCaption" class="pipe-step-card" data-i18n-html="ekyc.rag.cap_user_p1">
+                    <strong>Customer RAG (Part 1/4 — Status Lookup):</strong> Shows the customer query (<code>"Cek status kyc saya"</code>) retrieving their own masked status (<code>KYC-1EBE4CBE</code>, <code>APPROVED</code>) without exposing other users.
+                  </div>
+                  <div style="display: flex; gap: 6px; flex-wrap: wrap;" id="ekycUserRagTags">
+                    <span class="tag tag--accent" style="font-size: 0.68rem; padding: 2px 8px;">Status Lookup</span>
+                    <span class="tag" style="font-size: 0.68rem; padding: 2px 8px;">Ref KYC-1EBE4CBE</span>
+                    <span class="tag" style="font-size: 0.68rem; padding: 2px 8px;">APPROVED Summary</span>
                   </div>
                 </div>
               </div>
